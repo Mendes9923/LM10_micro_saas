@@ -1,0 +1,2371 @@
+<!doctype html>
+<html lang="pt-BR" data-hatch-color-scheme="dark" data-hatch-accent="blue"><head><script data-hatch-cvm-opaque-url-compat="" nonce="">(function(){var WINDOW=window;var HREF=WINDOW.location&&WINDOW.location.href;if(typeof HREF!=="string"||HREF.indexOf("blob:null/")!==0)return;var NATIVE_URL=WINDOW.URL;var NATIVE_REFLECT=WINDOW.Reflect;var SYNTHETIC_ORIGIN="https://hatch-cvm.invalid";WINDOW.URL=new Proxy(NATIVE_URL,{construct:function(target,args){if(args.length>1){var base=args[1];var baseValue=typeof base==="string"?base:base&&typeof base.href==="string"?base.href:String(base);if(baseValue.indexOf("null/")===0){var syntheticBase=new NATIVE_URL(SYNTHETIC_ORIGIN+"/"+baseValue.slice(5));var resolved=new NATIVE_URL(args[0],syntheticBase);return {href:"null"+resolved.pathname+resolved.search+resolved.hash};}}return NATIVE_REFLECT.construct(target,args);}});})();</script><script data-hatch-cvm-storage="" nonce="">try{(function(){var APPLY=Reflect.apply;var GET=Reflect.get;var HAS=Object.prototype.hasOwnProperty;var ERROR=window.DOMException;var PROTO=window.Storage?window.Storage.prototype:Object.prototype;var make=function(){var data=new Map();var used=0;var write=function(key,value){key=String(key);value=String(value);var next=used+key.length+value.length-(data.has(key)?key.length+data.get(key).length:0);if(next>5000000)throw new ERROR("The quota has been exceeded.","QuotaExceededError");data.set(key,value);used=next;};var erase=function(key){key=String(key);if(!data.has(key))return;used-=key.length+data.get(key).length;data.delete(key);};var api={getItem:function(key){key=String(key);return data.has(key)?data.get(key):null;},setItem:function(key,value){write(key,value);},removeItem:function(key){erase(key);},clear:function(){data.clear();used=0;},key:function(index){var keys=Array.from(data.keys());index=Number(index);return index>=0&&index<keys.length?keys[index]:null;}};var target=Object.create(PROTO);var member=function(name){return name==="length"||APPLY(HAS,api,[name])||name in target;};return new Proxy(target,{get:function(_,name){if(name==="length")return data.size;if(typeof name==="string"&&APPLY(HAS,api,[name]))return api[name];if(typeof name!=="string"||name in target)return GET(target,name);return data.has(name)?data.get(name):undefined;},set:function(_,name,value){if(typeof name==="string"&&!member(name))write(name,value);return true;},has:function(_,name){return member(name)||(typeof name==="string"&&data.has(name));},deleteProperty:function(_,name){if(typeof name==="string")erase(name);return true;},ownKeys:function(){return Array.from(data.keys());},getOwnPropertyDescriptor:function(_,name){return typeof name==="string"&&data.has(name)?{value:data.get(name),writable:true,enumerable:true,configurable:true}:undefined;}});};var install=function(name){try{void window[name];return;}catch{}var storage=make();Object.defineProperty(window,name,{configurable:true,enumerable:true,get:function(){return storage;}});};install("localStorage");install("sessionStorage");})();}catch{}</script><script data-hatch-cvm-bridge="" nonce="">(function(){var TOKEN="1311ed90-5c36-47bc-be33-bd8686d37f00";var PORT=null;var POST=null;var CLOSE=null;var RECEIVERS=new WeakMap();var ADD=window.addEventListener.bind(window);var REMOVE=window.removeEventListener.bind(window);var DISPATCH=window.dispatchEvent.bind(window);var APPLY=Reflect.apply;var WEAK_GET=WeakMap.prototype.get;var WEAK_SET=WeakMap.prototype.set;var STOP=window.Event.prototype.stopImmediatePropagation;var PREVENT=window.Event.prototype.preventDefault;var ASSIGN=Object.assign;var DEFINE=Object.defineProperty;var ERROR=Error;var STRING=String;var MESSAGE_EVENT=window.MessageEvent;var SIGNALS=Object.create(null);var SIGNAL_COUNT=0;var CONSOLE_ROWS=0;var CONSOLE_COUNTS=Object.create(null);var PENDING=[];var DELIVERY_EVENT=null;var DELIVERY_CONSUMED=false;var DELIVERY_FAILED=false;var DELIVERY_ERROR;var receiver=function(listener){var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);if(wrapped)return wrapped;wrapped=function(event){try{if(typeof listener==="function")return APPLY(listener,window,[event]);if(listener&&typeof listener.handleEvent==="function")return listener.handleEvent(event);}catch(listenerError){if(event!==DELIVERY_EVENT)throw listenerError;if(DELIVERY_CONSUMED){DELIVERY_FAILED=true;DELIVERY_ERROR=listenerError;}}};APPLY(WEAK_SET,RECEIVERS,[listener,wrapped]);return wrapped;};window.addEventListener=function(type,listener,options){if(type!=="message"||listener==null)return ADD(type,listener,options);return ADD(type,receiver(listener),options);};window.removeEventListener=function(type,listener,options){if(type!=="message"||listener==null)return REMOVE(type,listener,options);var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);return REMOVE(type,wrapped||listener,options);};var reply=function(data){var message=ASSIGN({bridgeToken:TOKEN},data);if(POST!==null){POST(message);return;}if(PENDING.length<14)PENDING.push(message);};var reportSignal=function(signal,resourceKind,consoleErrorKind,consoleErrorCount){var key=signal==="console_error"?signal+":"+consoleErrorKind+":"+consoleErrorCount:signal;if(SIGNAL_COUNT>=12||SIGNALS[key]||(signal==="console_error"&&CONSOLE_ROWS>=8))return;SIGNALS[key]=true;SIGNAL_COUNT+=1;if(signal==="console_error")CONSOLE_ROWS+=1;var message={type:"cvm-bridge:runtime-signal",protocol:1,signal:signal};if(resourceKind)message.resourceKind=resourceKind;if(consoleErrorKind){message.consoleErrorKind=consoleErrorKind;message.consoleErrorCount=consoleErrorCount;}reply(message);};var consoleKind=function(args){if(args.length===0)return "no_arguments";var kind=typeof args[0];if(kind==="string"||kind==="object"||kind==="function")return kind;if(kind==="number"||kind==="boolean"||kind==="bigint"||kind==="symbol"||kind==="undefined")return "primitive";return "other";};var CONSOLE=window.console;var CONSOLE_ERROR=CONSOLE&&CONSOLE.error;if(typeof CONSOLE_ERROR==="function"){try{CONSOLE.error=function(){try{var kind=consoleKind(arguments);var count=(CONSOLE_COUNTS[kind]||0)+1;CONSOLE_COUNTS[kind]=count;if(count===1||count===2||count===4||count===8||count===16||count===32)reportSignal("console_error",null,kind,count);}catch{}return APPLY(CONSOLE_ERROR,CONSOLE,arguments);};}catch{}}var resourceKind=function(target){var tag=target&&target.nodeName;if(tag==="SCRIPT")return "script";if(tag==="LINK")return target.rel&&STRING(target.rel).toLowerCase().split(/\s+/).includes("stylesheet")?"stylesheet":"other";if(tag==="IMG")return "image";if(tag==="AUDIO"||tag==="VIDEO"||tag==="SOURCE"||tag==="TRACK")return "media";if(tag==="IFRAME"||tag==="FRAME")return "frame";return "other";};var reportParsed=function(){reply({type:"cvm-bridge:document-loaded"});};var reportLoaded=function(){reportSignal("document_loaded");};ADD("pagehide",function(){reply({type:"cvm-bridge:document-unloading"});},{capture:true,once:true});ADD("error",function(runtimeErrorEvent){var target=runtimeErrorEvent.target;if(target&&target!==window&&target!==document)reportSignal("resource_load_error",resourceKind(target));else reportSignal("uncaught_exception");},true);ADD("unhandledrejection",function(){reportSignal("unhandled_rejection");});var SHD_POST=(function(){var send=parent.postMessage.bind(parent);return function(m){send(m,"*");};})();var SHD_ROWS=0;var SHD_SEEN=Object.create(null);var SHD_TYPES=["AbortError","AggregateError","DataCloneError","Error","EvalError","HierarchyRequestError","IndexSizeError","InvalidAccessError","InvalidCharacterError","InvalidStateError","NetworkError","NotAllowedError","NotFoundError","NotReadableError","NotSupportedError","QuotaExceededError","RangeError","ReferenceError","SecurityError","SyntaxError","TimeoutError","TypeError","URIError"];var SHD_ERROR=Error;var shdType=function(value){try{var name=value&&typeof value==="object"?value.name:undefined;if(typeof name==="string"&&SHD_TYPES.indexOf(name)!==-1)return name;return value instanceof SHD_ERROR?"CustomError":"NonError";}catch(typeError){return "NonError";}};var shdReport=function(kind,value){var errorType=shdType(value);var key=kind+":"+errorType;if(SHD_ROWS>=20||SHD_SEEN[key])return;SHD_SEEN[key]=true;SHD_ROWS+=1;SHD_POST({type:"hatch:space:html-error",protocol:1,errorCode:"internal_error",errorType:errorType});};ADD("error",function(errorEvent){var target=errorEvent.target;if(target&&target.nodeType===1)return;shdReport("uncaught",errorEvent.error);},true);ADD("unhandledrejection",function(rejectionEvent){shdReport("rejection",rejectionEvent.reason);});ADD("message",function(checkEvent){var data=checkEvent.data;if(checkEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:blank-check"||data.protocol!==1||typeof data.nonce!=="string"||data.nonce.length!==36)return;var blank;try{blank=(() => { const b = document.body; if (!b) return true; if ((b.innerText || '').trim().length > 0) return false; for (const el of b.querySelectorAll('img,svg,canvas,video,iframe,input,button')) { const r = el.getBoundingClientRect(); if (r.width * r.height > 0) return false; } return true; })();}catch(blankError){return;}SHD_POST({type:"hatch:space:blank-result",protocol:1,nonce:data.nonce,blank:blank===true});},true);SHD_POST({type:"hatch:space:document-start",protocol:1});try{(function(ADD){var APPLY=Reflect.apply;var CONSTRUCT=Reflect.construct;var LISTEN=EventTarget.prototype.addEventListener;var ABORT=window.DOMException;var ELEMENT=window.HTMLMediaElement;var MEDIA=ELEMENT&&ELEMENT.prototype;var PLAY=MEDIA&&MEDIA.play;var PAUSE=MEDIA&&MEDIA.pause;var CONTEXT=window.AudioContext||window.webkitAudioContext;var RESUME=CONTEXT&&CONTEXT.prototype.resume;var SUSPEND=CONTEXT&&CONTEXT.prototype.suspend;var HELD=false;var PLAYING=new Set();var CONTEXTS=new Set();var RESTART=new Set();var WAITING=[];var quiet=function(result){if(result&&typeof result.catch==="function")result.catch(function(){});};var wait=function(target,start){return new Promise(function(resolve,reject){WAITING.push({target:target,start:start,resolve:resolve,reject:reject});});};var cancel=function(target){RESTART.delete(target);for(var i=WAITING.length-1;i>=0;i-=1)if(WAITING[i].target===target){var waiting=WAITING.splice(i,1)[0];waiting.reject(new ABORT("The request was interrupted.","AbortError"));}};var pauseMedia=function(media){if(media.paused||media.ended)return;RESTART.add(media);APPLY(PAUSE,media,[]);};var suspendContext=function(context){if(context.state==="closed")return;RESTART.add(context);quiet(APPLY(SUSPEND,context,[]));};if(typeof PLAY==="function"&&typeof PAUSE==="function"){var onStop=function(){if(this.paused||this.ended)PLAYING.delete(this);};var onEmptied=function(){PLAYING.delete(this);RESTART.delete(this);};var watch=function(media){APPLY(LISTEN,media,["play",onPlay]);APPLY(LISTEN,media,["pause",onStop]);APPLY(LISTEN,media,["ended",onStop]);APPLY(LISTEN,media,["emptied",onEmptied]);};var onPlay=function(playEvent){var media=playEvent.target;if(!(media instanceof ELEMENT))return;watch(media);PLAYING.add(media);if(HELD)pauseMedia(media);};ADD("play",onPlay,true);MEDIA.play=function(){var media=this;if(media instanceof ELEMENT){watch(media);if(HELD)return wait(media,function(){return APPLY(PLAY,media,[]);});}return APPLY(PLAY,media,arguments);};MEDIA.pause=function(){cancel(this);return APPLY(PAUSE,this,arguments);};}if(typeof CONTEXT==="function"&&typeof RESUME==="function"&&typeof SUSPEND==="function"){var onState=function(){if(this.state==="closed"){CONTEXTS.delete(this);RESTART.delete(this);}else if(HELD&&this.state==="running")suspendContext(this);};var TRACKED=new Proxy(CONTEXT,{construct:function(target,args,newTarget){var context=CONSTRUCT(target,args,newTarget);CONTEXTS.add(context);APPLY(LISTEN,context,["statechange",onState]);if(HELD)suspendContext(context);return context;}});if(window.AudioContext===CONTEXT)window.AudioContext=TRACKED;if(window.webkitAudioContext===CONTEXT)window.webkitAudioContext=TRACKED;CONTEXT.prototype.resume=function(){var context=this;if(HELD&&CONTEXTS.has(context))return wait(context,function(){return APPLY(RESUME,context,[]);});return APPLY(RESUME,context,arguments);};CONTEXT.prototype.suspend=function(){cancel(this);return APPLY(SUSPEND,this,arguments);};}var hold=function(){if(HELD)return;HELD=true;PLAYING.forEach(function(media){try{pauseMedia(media);}catch{}});PLAYING.clear();CONTEXTS.forEach(function(context){try{if(context.state==="running")suspendContext(context);}catch{}});};var release=function(){if(!HELD)return;HELD=false;var restart=RESTART;RESTART=new Set();var waiting=WAITING;WAITING=[];restart.forEach(function(target){try{if(CONTEXTS.has(target))quiet(APPLY(RESUME,target,[]));else if(target.paused&&!target.ended)quiet(APPLY(PLAY,target,[]));}catch{}});for(var i=0;i<waiting.length;i+=1){var entry=waiting[i];try{entry.resolve(entry.start());}catch(startError){entry.reject(startError);}}};ADD("message",function(audioEvent){var data=audioEvent.data;if(audioEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:audio"||data.protocol!==1||typeof data.audible!=="boolean")return;if(data.audible)release();else hold();},true);})(ADD);}catch{}var LOCATION=window.location;var URL_CONSTRUCTOR=window.URL;var GET_ELEMENT_BY_ID=window.Document.prototype.getElementById;var GET_ELEMENTS_BY_TAG_NAME=window.Document.prototype.getElementsByTagName;var scrollToFragment=function(fragment){if(!fragment)return;var decoded=fragment;try{decoded=decodeURIComponent(fragment);}catch{}var target=APPLY(GET_ELEMENT_BY_ID,document,[fragment])||APPLY(GET_ELEMENT_BY_ID,document,[decoded]);if(!target){var anchors=APPLY(GET_ELEMENTS_BY_TAG_NAME,document,["a"]);for(var anchorIndex=0;anchorIndex<anchors.length&&!target;anchorIndex+=1){var anchorName=anchors[anchorIndex].getAttribute("name");if(anchorName===fragment||anchorName===decoded)target=anchors[anchorIndex];}}if(target){if(typeof target.scrollIntoView==="function")target.scrollIntoView();}else if(decoded.toLowerCase()==="top")window.scrollTo(0,0);};var parseUrl=function(value){if(typeof value!=="string")return null;try{return new URL_CONSTRUCTOR(value,document.baseURI);}catch{return null;}};var withoutFragment=function(href){var hashIndex=href.indexOf("#");return hashIndex===-1?href:href.slice(0,hashIndex);};var targetsThisFrame=function(target){if(target===null){var base=document.querySelector("base[target]");target=base?base.getAttribute("target"):"";}target=STRING(target).trim().toLowerCase();return target===""||target==="_self";};var OPEN_SPACE_LINK=(function(){var SCOPE={"sourceSlug":"loja-virtual-para-baixar","sourceOrigin":"https://muse.ai","appOrigin":"https://muse.ai","allowRelative":true};var RESOLVE=function r(e,t){if(0===e.length||e.length>2048||/[\s\\\u0000-\u001f\u007f]/.test(e)||e.startsWith("#"))return null;let r=e;if(/^https?:\/\//i.test(e)){let n=/^[Hh][Tt][Tt][Pp][Ss]:\/\/[^/?#@]+\/s\/([a-z0-9-]{1,200})\/([A-Za-z0-9_-]{43})$/.exec(e);if(null!=n&&null!=n[1]&&null!=n[2])return{kind:"share",shortcode:n[1],shareKey:n[2]};let a=/^(https?:\/\/[^/?#]+)(\/[^#]*)?(#.*)?$/i.exec(e);if(null==a||null==a[1])return null;try{let e=new URL(a[1]);if(""!==e.username||""!==e.password||e.origin!==t.sourceOrigin&&e.origin!==t.appOrigin)return null}catch{return null}r=(a[2]??"/")+(a[3]??"")}else t.allowRelative&&/^\.\.\/[A-Za-z0-9]/.test(e)&&(r=`/spaces/v2/${e.slice(3)}`);let n=/^\/(?:spaces\/v2|space|library\/artifacts)\/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\/?([?#].*)?$/.exec(r);return null==n||null==n[1]||n[1]===t.sourceSlug?null:null!=n[2]?{kind:"unsupported"}:{kind:"space",slug:n[1]}};var POST=parent.postMessage.bind(parent);var PREVENT=Event.prototype.preventDefault;var ADD=window.addEventListener.bind(window);var APPLY=Reflect.apply;var GET=Element.prototype.getAttribute;var HAS=Element.prototype.hasAttribute;var PATH=Event.prototype.composedPath;var MATCHES=Element.prototype.matches;var ROOT_PATH=location.pathname;var URL_CTOR=URL;var CHANNEL=MessageChannel;var PORT_POST=MessagePort.prototype.postMessage;var PORT_CLOSE=MessagePort.prototype.close;var PORT_START=MessagePort.prototype.start;var LISTEN=EventTarget.prototype.addEventListener;var KEY=null;var PORT=null;var close=function(){if(PORT!==null){APPLY(PORT_POST,PORT,[{type:"closed"}]);APPLY(PORT_CLOSE,PORT,[]);PORT=null;}};ADD("pagehide",close,true);if(KEY!==null){var channel=new CHANNEL();PORT=channel.port1;APPLY(LISTEN,PORT,["message",function(event){if(event.data?.type==="finished")close();}]);APPLY(PORT_START,PORT,[]);POST({type:"hatch:space:link-bootstrap",protocol:1,k:KEY},"*",[channel.port2]);var cleanUrl=new URL_CTOR(location.href);cleanUrl.searchParams.delete("__hatch_space_link_key");history.replaceState(history.state,"",cleanUrl.href);}if(!SCOPE.sourceOrigin)SCOPE.sourceOrigin=location.origin;ADD("message",function(event){if(!event.isTrusted||event.source!==parent)return;var data=event.data;if(!data||data.protocol!==1)return;if(KEY!==null&&data.type==="hatch:space:link-host-ready"){SCOPE.appOrigin=event.origin;return;}if(data.type!=="hatch:space:confirm-open"||PORT===null||data.id!==KEY||event.origin!==SCOPE.appOrigin||typeof data.challenge!=="string"||data.challenge.length!==36)return;APPLY(PORT_POST,PORT,[{type:"confirmed",challenge:data.challenge}]);});return function(event){if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!navigator.userActivation?.isActive)return false;var path=APPLY(PATH,event,[]);var link=null;for(var i=0;i<path.length;i+=1){var node=path[i];if(!(node instanceof Element))continue;if(APPLY(MATCHES,node,['[inert],[disabled],[aria-disabled="true"]']))return false;if(link===null&&APPLY(MATCHES,node,["a,area"]))link=node;}if(link===null||APPLY(HAS,link,["download"]))return false;var target=APPLY(GET,link,["target"]);if(target===null){var base=document.querySelector("base[target]");target=base?APPLY(GET,base,["target"]):"";}if(!["","_self","_top","_parent","_blank"].includes((target||"").toLowerCase()))return false;var href=APPLY(GET,link,["href"])??APPLY(GET,link,["xlink:href"]);var relative=SCOPE.allowRelative&&location.pathname===ROOT_PATH;var hrefBase=document.querySelector("base[href]");if(hrefBase){try{var baseUrl=new URL_CTOR(APPLY(GET,hrefBase,["href"]),location.href);relative=relative&&!baseUrl.search&&!baseUrl.hash&&((baseUrl.origin===SCOPE.sourceOrigin&&baseUrl.pathname===ROOT_PATH)||(baseUrl.origin===SCOPE.appOrigin&&baseUrl.pathname==="/spaces/v2/"+SCOPE.sourceSlug+"/"));}catch{relative=false;}}if(typeof href!=="string")return false;var destination=RESOLVE(href,{...SCOPE,allowRelative:relative});if(destination===null||(destination.kind==="share"&&(KEY!==null||(target||"").toLowerCase()==="_blank")))return false;APPLY(PREVENT,event,[]);POST({type:"hatch:space:open",protocol:1,href:href},"*");return true;};})();var guardClick=function(clickEvent){if(OPEN_SPACE_LINK(clickEvent))return;if(clickEvent.defaultPrevented||clickEvent.button!==0||clickEvent.metaKey||clickEvent.ctrlKey||clickEvent.shiftKey||clickEvent.altKey)return;var path=clickEvent.composedPath();var link=null;for(var pathIndex=0;pathIndex<path.length&&link===null;pathIndex+=1){var node=path[pathIndex];if(node&&typeof node.matches==="function"&&node.matches("a,area"))link=node;}if(link===null||!(link.hasAttribute("href")||link.hasAttribute("xlink:href"))||link.hasAttribute("download")||!targetsThisFrame(link.getAttribute("target")))return;var href=link.href;if(typeof href!=="string")href=href&&href.baseVal;var destination=parseUrl(href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,clickEvent,[]);if(destination!==null&&destination.href.indexOf("#")!==-1&&withoutFragment(destination.href)===withoutFragment(LOCATION.href))scrollToFragment(destination.hash.slice(1));};ADD("click",function(event){if(!event.isTrusted)guardClick(event);});(function(){var ADD=EventTarget.prototype.addEventListener;var REMOVE=EventTarget.prototype.removeEventListener;var APPLY=Reflect.apply;var PATH=Event.prototype.composedPath;var STOPPED=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble").get;var PENDING=null;var TARGETS=[];var clear=function(){PENDING=null;var targets=TARGETS;TARGETS=[];for(var i=0;i<targets.length;i+=1)APPLY(REMOVE,targets[i],["click",finish]);};var finish=function(event){if(event!==PENDING)return;if(this!==window&&!APPLY(STOPPED,event,[]))return;clear();guardClick(event);};APPLY(ADD,window,["pagehide",clear,true]);APPLY(ADD,window,["click",function(event){if(!event.isTrusted)return;clear();var path=APPLY(PATH,event,[]);PENDING=event;TARGETS=path;try{for(var i=0;i<path.length;i+=1)APPLY(ADD,path[i],["click",finish]);}catch(error){clear();throw error;}},true]);})();ADD("submit",function(submitEvent){var form=submitEvent.target;var submitter=submitEvent.submitter;if(submitEvent.defaultPrevented||!form||form.nodeName!=="FORM")return;var formValue=function(submitterName,formName){return submitter&&submitter.hasAttribute(submitterName)?submitter.getAttribute(submitterName):form.getAttribute(formName);};if(STRING(formValue("formmethod","method")||"").trim().toLowerCase()==="dialog"||!targetsThisFrame(formValue("formtarget","target")))return;var destination=parseUrl(formValue("formaction","action")||LOCATION.href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,submitEvent,[]);});var WAIT_HOSTS={"ajax.googleapis.com":"google_libraries","cdn.jsdelivr.net":"jsdelivr","cdn.tailwindcss.com":"tailwind","cdnjs.cloudflare.com":"cdnjs","code.jquery.com":"jquery","esm.sh":"esm_sh","fastly.jsdelivr.net":"jsdelivr","fonts.googleapis.com":"google_fonts","fonts.gstatic.com":"google_fonts","kit.fontawesome.com":"fontawesome","unpkg.com":"unpkg","use.fontawesome.com":"fontawesome"};var HAS_OWN=Object.prototype.hasOwnProperty;var WAITING=[];var WAIT_STATE="";var WAIT_REPORTS=0;var MUTATION_OBSERVER=window.MutationObserver;var waitHost=function(element){var url=parseUrl(element.getAttribute("src")||element.getAttribute("href"));return url!==null&&APPLY(HAS_OWN,WAIT_HOSTS,[url.hostname])?WAIT_HOSTS[url.hostname]:"other";};var blocksParse=function(node){if(!node||node.nodeType!==1)return false;if(node.nodeName==="SCRIPT"){var scriptType=STRING(node.type).trim().toLowerCase();return node.hasAttribute("src")&&!node.async&&!node.defer&&(scriptType===""||scriptType.indexOf("javascript")!==-1||scriptType.indexOf("ecmascript")!==-1);}var rel=STRING(node.rel).toLowerCase().split(/\s+/);return node.nodeName==="LINK"&&node.hasAttribute("href")&&rel.includes("stylesheet")&&!rel.includes("alternate");};var postWaiting=function(){if(POST===null||WAIT_REPORTS>=64)return;WAIT_REPORTS+=1;POST({type:"cvm-bridge:document-waiting",bridgeToken:TOKEN,waiting:WAIT_STATE});};var reportWaiting=function(){var waiting=null;for(var waitIndex=0;waitIndex<WAITING.length&&waiting===null;waitIndex+=1)if(WAITING[waitIndex].nodeName==="SCRIPT")waiting=WAITING[waitIndex];if(waiting===null&&WAITING.length>0)waiting=WAITING[0];var state=waiting===null?"none":(waiting.nodeName==="SCRIPT"?"script":"stylesheet")+":"+waitHost(waiting);if(state===WAIT_STATE)return;WAIT_STATE=state;postWaiting();};var settleWaiting=function(settleEvent){var settled=WAITING.indexOf(settleEvent.target);if(settled===-1)return;WAITING.splice(settled,1);reportWaiting();};var DOCUMENT_ADD=document.addEventListener.bind(document);DOCUMENT_ADD("load",settleWaiting,true);DOCUMENT_ADD("error",settleWaiting,true);if(typeof MUTATION_OBSERVER==="function"){var WAIT_OBSERVER=new MUTATION_OBSERVER(function(records){if(document.readyState!=="loading")return;for(var recordIndex=0;recordIndex<records.length;recordIndex+=1){var added=records[recordIndex].addedNodes;for(var addedIndex=0;addedIndex<added.length;addedIndex+=1)if(blocksParse(added[addedIndex]))WAITING.push(added[addedIndex]);}reportWaiting();});WAIT_OBSERVER.observe(document,{childList:true,subtree:true});ADD("DOMContentLoaded",function(){WAIT_OBSERVER.disconnect();WAITING.length=0;reportWaiting();},{once:true});}ADD("message",function(messageEvent){var data=messageEvent.data;if(messageEvent.source!==parent||!data||typeof data!=="object"||data.bridgeToken!==TOKEN)return;if(data.type==="cvm-inner:install-bridge"&&PORT===null){APPLY(STOP,messageEvent,[]);var bridgePort=messageEvent.ports&&messageEvent.ports[0];if(!bridgePort)return;PORT=bridgePort;POST=PORT.postMessage.bind(PORT);CLOSE=PORT.close;for(var pendingIndex=0;pendingIndex<PENDING.length;pendingIndex+=1)POST(PENDING[pendingIndex]);PENDING.length=0;if(WAIT_STATE!=="")postWaiting();PORT.onmessage=function(portEvent){var portData=portEvent.data;if(!portData||typeof portData!=="object"||portData.bridgeToken!==TOKEN)return;if(portData.type!=="cvm-bridge:init-port"||typeof portData.id!=="string")return;var tunnel=portEvent.ports&&portEvent.ports[0];if(!tunnel){reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:"Missing tunnel port"});return;}var consumed=false;var receiverEvent=new MESSAGE_EVENT("message",{data:{type:"bundle:init-port"},source:null});DEFINE(receiverEvent,"ports",{get:function(){consumed=true;DELIVERY_CONSUMED=true;APPLY(STOP,receiverEvent,[]);return [tunnel];}});try{DELIVERY_EVENT=receiverEvent;DELIVERY_CONSUMED=false;DELIVERY_FAILED=false;DELIVERY_ERROR=undefined;DISPATCH(receiverEvent);DELIVERY_EVENT=null;if(DELIVERY_FAILED)throw DELIVERY_ERROR;if(!consumed)throw new ERROR("Missing bundle tunnel receiver");reply({type:"cvm-bridge:tunnel-ready",id:portData.id});}catch(err){DELIVERY_EVENT=null;try{APPLY(CLOSE,tunnel,[]);}catch{}var errorMessage;try{errorMessage=err&&typeof err==="object"&&typeof err.message==="string"?err.message:STRING(err);}catch{errorMessage="Bundle tunnel receiver failed";}reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:errorMessage});}};PORT.start();if(document.readyState==="loading")ADD("DOMContentLoaded",reportParsed,{once:true});else reportParsed();if(document.readyState==="complete")reportLoaded();else ADD("load",reportLoaded,{once:true});return;}if(data.type!=="cvm-bridge:confirm-document"||PORT===null||typeof data.id!=="string")return;reply({type:"cvm-bridge:document-confirmed",id:data.id});});ADD("error",function(errorEvent){if(DELIVERY_EVENT===null||!DELIVERY_CONSUMED)return;DELIVERY_FAILED=true;DELIVERY_ERROR=errorEvent.error||new ERROR(errorEvent.message||"Bundle tunnel receiver failed");APPLY(PREVENT,errorEvent,[]);},{capture:true});parent.postMessage({type:"cvm-inner:document-ready",bridgeToken:TOKEN},"*");})();</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>TudoAqui — Loja Geral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f3; --surface:#ffffff; --surface2:#eef2ec; --ink:#14231c; --muted:#5c6d63;
+    --line:#dde5dc; --brand:#0b4a36; --brand2:#0e6b4d; --accent:#ffb703; --accent-ink:#3a2a00;
+    --danger:#c0392b; --ok:#0e7a4d; --shadow:0 18px 45px rgba(11,74,54,.14);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1511; --surface:#16211b; --surface2:#1c2a21; --ink:#eef5ef; --muted:#a7b8ac;
+      --line:#27382d; --brand:#0e6b4d; --brand2:#12805c; --accent:#ffb703; --shadow:0 18px 45px rgba(0,0,0,.45); }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{overflow-x:clip}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  /* ---------- top bar ---------- */
+  .promo{background:var(--brand);color:#eafff3;text-align:center;font-size:.86rem;font-weight:700;padding:8px 12px}
+  .promo b{color:var(--accent)}
+  header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:12px;padding:12px 16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;letter-spacing:-.02em;white-space:nowrap}
+  .logo .mark{width:40px;height:40px;border-radius:12px;background:var(--brand);color:var(--accent);display:grid;place-items:center;font-size:1.25rem}
+  .logo small{display:block;font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:0 14px}
+  .search input{flex:1;border:0;background:transparent;outline:none;padding:10px 0;min-width:0}
+  .icon-btn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:1.15rem;flex:none}
+  .icon-btn .count{position:absolute;top:-4px;right:-4px;background:var(--accent);color:var(--accent-ink);font-size:.7rem;font-weight:900;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:800;text-decoration:none;min-height:44px}
+  .btn-accent{background:var(--accent);color:var(--accent-ink)}
+  .btn-brand{background:var(--brand);color:#fff}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .btn:active{transform:scale(.98)}
+  @media(max-width:760px){
+    .logo small{display:none} .logo{font-size:1.15rem}
+    .bar{flex-wrap:wrap}
+    .search{order:5;flex:1 1 100%}
+    #favBtn{margin-left:auto}
+  }
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:38px 0 26px}
+  .hero h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.04;letter-spacing:-.03em;margin:0 0 14px;font-weight:900}
+  .hero h1 em{font-style:normal;color:var(--brand2)}
+  @media(prefers-color-scheme:dark){.hero h1 em{color:#3ecf8e}}
+  .hero p{color:var(--muted);font-size:1.05rem;line-height:1.55;margin:0 0 22px;max-width:52ch}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .perks{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:.88rem;font-weight:700}
+  .perks span{display:flex;gap:7px;align-items:center}
+  .hero-art{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hero-tile{border-radius:22px;aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden}
+  .hero-tile svg{width:52%;height:52%}
+  .hero-tile .tag{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#14231c;font-size:.75rem;font-weight:800;border-radius:999px;padding:5px 10px}
+  .hero-tile:nth-child(1){transform:translateY(14px)}
+  .hero-tile:nth-child(4){transform:translateY(-14px)}
+  @media(max-width:820px){ .hero{grid-template-columns:1fr;padding-top:26px} .hero-art{max-width:420px} }
+  /* ---------- catalog ---------- */
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 0 4px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+  .chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;font-weight:800;font-size:.9rem;min-height:40px}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  select.sort{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;min-height:40px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 0 14px}
+  .section-head h2{margin:0;font-size:1.5rem;letter-spacing:-.02em}
+  .section-head span{color:var(--muted);font-weight:700;font-size:.9rem}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:8px}
+  @media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .card .actions{flex-direction:column}.card .body{padding:12px}
+    .toolbar{flex-direction:column;align-items:stretch}.chips{flex:none}select.sort{align-self:flex-start}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .card .art{position:relative;aspect-ratio:4/3;display:grid;place-items:center}
+  .card .art svg{width:44%;height:60%}
+  .badge{position:absolute;top:10px;left:10px;background:var(--accent);color:var(--accent-ink);font-size:.72rem;font-weight:900;border-radius:999px;padding:4px 9px}
+  .fav{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:1rem;color:#8a9a8f}
+  .fav.on{color:#e0245e}
+  .card .body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .cat{font-size:.7rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--brand2)}
+  @media(prefers-color-scheme:dark){.cat{color:#3ecf8e}}
+  .card h3{margin:0;font-size:.98rem;line-height:1.3}
+  .stars{color:#f59e0b;font-size:.82rem;font-weight:800}
+  .stars span{color:var(--muted);font-weight:600}
+  .old{color:var(--muted);text-decoration:line-through;font-size:.85rem}
+  .price{font-size:1.28rem;font-weight:900;letter-spacing:-.02em}
+  .pix{font-size:.8rem;color:var(--ok);font-weight:800}
+  .stock{font-size:.78rem;color:var(--muted);font-weight:700}
+  .stock.low{color:var(--danger)}
+  .card .actions{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+  .add{flex:1;background:var(--brand);color:#fff;border:0;border-radius:12px;padding:11px 8px;font-weight:800;min-height:44px}
+  .add:disabled{background:var(--surface2);color:var(--muted);cursor:not-allowed}
+  .details{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-weight:800;min-height:44px}
+  .empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius)}
+  .empty b{color:var(--ink);display:block;font-size:1.1rem;margin-bottom:6px}
+  footer{border-top:1px solid var(--line);padding:26px 0 90px;color:var(--muted);font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  /* ---------- drawer / modal ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(8,20,14,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--surface);z-index:70;display:none;flex-direction:column;box-shadow:var(--shadow)}
+  .drawer.open{display:flex}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px;border-bottom:1px solid var(--line)}
+  .drawer-head h2{margin:0;font-size:1.25rem}
+  .close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);font-size:1.05rem}
+  .drawer-body{flex:1;overflow:auto;padding:16px 18px}
+  .cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .cart-item .thumb{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;flex:none}
+  .cart-item .thumb svg{width:55%;height:55%}
+  .cart-item h4{margin:0 0 3px;font-size:.92rem;line-height:1.3}
+  .cart-item .unit{color:var(--muted);font-size:.82rem;font-weight:700}
+  .qty{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px;margin-top:8px}
+  .qty button{width:34px;height:34px;border-radius:50%;border:0;background:var(--surface2);font-weight:900;font-size:1rem}
+  .qty b{min-width:28px;text-align:center}
+  .remove{background:none;border:0;color:var(--danger);font-weight:800;font-size:.82rem;padding:8px 4px;min-height:36px}
+  .cart-empty{text-align:center;color:var(--muted);padding:44px 10px}
+  .cart-empty .big{font-size:2.6rem;display:block;margin-bottom:10px}
+  .coupon{display:flex;gap:8px;margin:16px 0 4px}
+  .coupon input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface);text-transform:uppercase;min-width:0}
+  .coupon button{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-weight:800}
+  .coupon-msg{font-size:.85rem;font-weight:800;min-height:1.2em}
+  .coupon-msg.ok{color:var(--ok)} .coupon-msg.err{color:var(--danger)}
+  .totals{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;display:grid;gap:7px;font-size:.95rem}
+  .totals div{display:flex;justify-content:space-between}
+  .totals .grand{font-size:1.2rem;font-weight:900}
+  .totals .free{color:var(--ok);font-weight:800}
+  .drawer-foot{padding:16px 18px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line);display:grid;gap:9px}
+  .modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:14px}
+  .modal.open{display:grid}
+  .modal-card{background:var(--surface);border-radius:22px;width:min(560px,100%);max-height:92dvh;overflow:auto;box-shadow:var(--shadow)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 0}
+  .modal-head h2{margin:0;font-size:1.3rem}
+  .modal-body{padding:16px 20px 22px}
+  .detail-art{border-radius:18px;aspect-ratio:16/9;display:grid;place-items:center;margin-bottom:16px}
+  .detail-art svg{width:30%;height:70%}
+  .field{display:grid;gap:6px;margin-bottom:13px}
+  .field label{font-weight:800;font-size:.9rem}
+  .field input,.field textarea{border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--surface);width:100%}
+  .pay-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .pay-options label{border:1.5px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-weight:800;cursor:pointer;font-size:.9rem}
+  .pay-options label small{display:block;color:var(--ok);font-size:.75rem;margin-top:3px}
+  .pay-options input{position:absolute;opacity:0}
+  .pay-options label:has(input:checked){border-color:var(--brand2);background:var(--surface2)}
+  .order-ok{text-align:center;padding:8px 0 4px}
+  .order-ok .check{width:72px;height:72px;border-radius:50%;background:var(--surface2);color:var(--ok);display:grid;place-items:center;font-size:2rem;margin:0 auto 14px}
+  .order-code{font-size:1.5rem;font-weight:900;letter-spacing:.04em;background:var(--surface2);border:1px dashed var(--line);border-radius:14px;padding:14px;margin:14px 0}
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--ink);color:var(--bg);font-weight:800;border-radius:999px;padding:13px 20px;z-index:100;transition:transform .25s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+  <style data-hatch-cvm-bundle="" nonce=""></style>
+</head>
+<body>
+
+<div class="promo">Use o cupom <b>BEMVINDO10</b> e ganhe 10% OFF · Frete grátis acima de R$ 199</div>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo"><span class="mark">T</span><span>TudoAqui<small>Loja geral</small></span></div>
+    <label class="search">🔍 <input id="search" type="search" placeholder="Buscar produto…" aria-label="Buscar produto"></label>
+    <button class="icon-btn" id="favBtn" type="button" aria-label="Ver favoritos">♡<span class="count" id="favCount" hidden="">0</span></button>
+    <button class="icon-btn" id="cartBtn" type="button" aria-label="Abrir carrinho">🛒<span class="count" id="cartCount" hidden="">0</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Um pouco de <em>tudo</em>,<br>num lugar só.</h1>
+      <p>Eletrônicos, casa, moda, esporte e beleza com preço justo, desconto no Pix e entrega rápida. Monte seu carrinho e finalize em menos de um minuto.</p>
+      <div class="hero-cta">
+        <a class="btn btn-brand" href="#catalogo">Ver produtos</a>
+      </div>
+      <div class="perks">
+        <span>🚚 Frete grátis +R$ 199</span>
+        <span>⚡ 5% OFF no Pix</span>
+        <span>↩ Troca em até 30 dias</span>
+      </div>
+    </div>
+    <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+  </section>
+
+  <section id="catalogo">
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <select class="sort" id="sort" aria-label="Ordenar produtos">
+        <option value="relevancia">Mais relevantes</option>
+        <option value="menor">Menor preço</option>
+        <option value="maior">Maior preço</option>
+        <option value="avaliacao">Melhor avaliação</option>
+      </select>
+    </div>
+    <div class="section-head"><h2 id="catalogTitle">Todos os produtos</h2><span id="catalogCount"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>TudoAqui</b> · Loja geral</span>
+    <span>Pix, cartão e boleto · Troca em até 30 dias</span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Carrinho de compras">
+  <div class="drawer-head"><h2>Seu carrinho</h2><button class="close" id="closeCart" type="button" aria-label="Fechar carrinho">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="modalTitle"></h2><button class="close" id="closeModal" type="button" aria-label="Fechar">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+
+<script data-hatch-cvm-bundle="" nonce="">(() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toCommonJS = (from) => {
+    var entry = (__moduleCache ??= new WeakMap).get(from), desc;
+    if (entry)
+      return entry;
+    entry = __defProp({}, "__esModule", { value: true });
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (var key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(entry, key))
+          __defProp(entry, key, {
+            get: __accessProp.bind(from, key),
+            enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+          });
+    }
+    __moduleCache.set(from, entry);
+    return entry;
+  };
+  var __moduleCache;
+
+  // src/prelude.ts
+  var exports_prelude = {};
+
+  // src/tunnel-url.ts
+  var B64_CHUNK = 32768;
+  function computeSelfBaseDir(selfHref) {
+    if (!selfHref)
+      return "";
+    let h = selfHref;
+    const hash = h.indexOf("#");
+    if (hash >= 0)
+      h = h.slice(0, hash);
+    const q = h.indexOf("?");
+    if (q >= 0)
+      h = h.slice(0, q);
+    const slash = h.lastIndexOf("/");
+    return slash >= 0 ? h.slice(0, slash + 1) : "";
+  }
+  function isSelfOriginUrl(u, selfBaseDir, selfHref, objectUrls) {
+    if (!selfBaseDir || !u.startsWith(selfBaseDir))
+      return false;
+    if (u === selfHref)
+      return false;
+    return !objectUrls.has(u);
+  }
+  function isExternalUrl(u, selfBaseDir, selfHref, objectUrls) {
+    if (!u)
+      return false;
+    if (u.startsWith("#"))
+      return true;
+    if (isSelfOriginUrl(u, selfBaseDir, selfHref, objectUrls))
+      return false;
+    if (u.startsWith("data:") || u.startsWith("blob:"))
+      return true;
+    if (u.startsWith("about:") || u.startsWith("javascript:"))
+      return true;
+    if (u.startsWith("//"))
+      return true;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(u)) {
+      return true;
+    }
+    return false;
+  }
+  function ownObjectUrl(scriptUrl, objectUrls) {
+    const href = typeof scriptUrl === "string" ? scriptUrl : scriptUrl instanceof URL ? scriptUrl.href : null;
+    return href !== null && href.startsWith("blob:") && objectUrls.has(href) ? href : null;
+  }
+  var WORKER_TUNNEL_SHIM = [
+    "self.__tunnel=self.__tunnel||{",
+    "fetch:function(){return self.fetch.apply(self,arguments)},",
+    "XHR:self.XMLHttpRequest,WebSocket:self.WebSocket,EventSource:self.EventSource,",
+    "Worker:self.Worker,import:function(s){return import(s)},",
+    "Image:function(w,h){return new Image(w,h)},",
+    "sendBeacon:function(){return false},",
+    "getStyle:function(x){if(x==null)return x;try{return x.style}catch(e){return undefined}},",
+    "setStyle:function(x,n,v){x.style[n]=v},",
+    "setUrlProp:function(x,n,v){x[n]=v;return v},",
+    "setAttr:function(x){return x.setAttribute.apply(x,[].slice.call(arguments,1))},",
+    "setAttrNS:function(x){return x.setAttributeNS.apply(x,[].slice.call(arguments,1))},",
+    "setInnerHTML:function(x,v,w){x[w||'innerHTML']=v},",
+    "setStyleText:function(x,v){x.textContent=v},",
+    "insertAdjacentHTML:function(x,p,v){return x.insertAdjacentHTML(p,v)},",
+    `_importMeta:{url:self.location.href}};
+`
+  ].join("");
+  function isWorkerScriptBlob(obj) {
+    return obj instanceof Blob && (obj.type === "" || /javascript|ecmascript/i.test(obj.type));
+  }
+  function workerScriptBlob(script) {
+    return new Blob([WORKER_TUNNEL_SHIM, script], { type: "text/javascript" });
+  }
+  function normalizeToRelPath(u, selfBaseDir) {
+    let s = u;
+    if (selfBaseDir && s.startsWith(selfBaseDir)) {
+      s = s.slice(selfBaseDir.length);
+    }
+    s = s.replace(/^\.\//, "");
+    s = s.replace(/^\/+/, "");
+    return s;
+  }
+  function blobRequestPath(cacheKey) {
+    if (!cacheKey.startsWith("blobs/"))
+      return cacheKey;
+    const query = cacheKey.indexOf("?");
+    return query < 0 ? cacheKey : cacheKey.slice(0, query);
+  }
+  function blobInner(base, NativeURL) {
+    if (base == null)
+      return null;
+    const s = typeof base === "string" ? base : base instanceof NativeURL ? base.href : String(base);
+    return s.startsWith("blob:") ? s.slice("blob:".length) : null;
+  }
+  var OPAQUE_BLOB_ORIGIN = "https://hatch-cvm-opaque.invalid";
+  function isAbsoluteUrlString(s, NativeURL) {
+    try {
+      new NativeURL(s);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function resolveAgainstBlobBase(u, base, NativeURL) {
+    const inner = blobInner(base, NativeURL);
+    if (inner === null)
+      return null;
+    if (isAbsoluteUrlString(inner, NativeURL)) {
+      return new NativeURL("blob:" + new NativeURL(u, inner).href);
+    }
+    const slash = inner.indexOf("/");
+    const token = slash >= 0 ? inner.slice(0, slash) : inner;
+    const path = slash >= 0 ? inner.slice(slash) : "/";
+    const resolved = new NativeURL(u, OPAQUE_BLOB_ORIGIN + path);
+    return new NativeURL("blob:" + token + resolved.pathname + resolved.search + resolved.hash);
+  }
+  function resolveTunnelUrl(url, base, selfHref, NativeURL) {
+    const u = url == null ? "" : typeof url === "string" ? url : url instanceof NativeURL ? url.href : String(url);
+    const uAbsolute = /^[a-z][a-z0-9+.-]*:/i.test(u) || u.startsWith("//");
+    if (base !== undefined && base !== null && !uAbsolute) {
+      const viaBlob = resolveAgainstBlobBase(u, base, NativeURL);
+      if (viaBlob !== null)
+        return viaBlob;
+      return new NativeURL(u, base);
+    }
+    if (!uAbsolute && selfHref) {
+      const viaBlob = resolveAgainstBlobBase(u, selfHref, NativeURL);
+      if (viaBlob !== null)
+        return viaBlob;
+    }
+    return base === undefined ? new NativeURL(u) : new NativeURL(u, base);
+  }
+  function bytesToBase64(bytes) {
+    const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    let s = "";
+    for (let i = 0;i < u8.length; i += B64_CHUNK) {
+      s += String.fromCharCode.apply(null, Array.from(u8.subarray(i, i + B64_CHUNK)));
+    }
+    return btoa(s);
+  }
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0;i < bin.length; i++)
+      out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function importMetaUrl(selfHref, selfBaseDir) {
+    return selfBaseDir ? `${selfBaseDir}assets/cvm-bundle.js` : selfHref;
+  }
+
+  // src/download-links.ts
+  function installDownloadLinks(fetchAsset, isExternalUrl, revokeDelayMs) {
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const anchor = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+      if (!anchor?.hasAttribute("download"))
+        return;
+      const href = anchor.getAttribute("href");
+      if (!href || isExternalUrl(href))
+        return;
+      event.preventDefault();
+      const filename = anchor.download || resourceFilename(href);
+      (async () => {
+        const response = await fetchAsset(href);
+        if (!response.ok) {
+          throw new Error(`Artifact download failed: HTTP ${response.status}`);
+        }
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        link.hidden = true;
+        document.body.appendChild(link);
+        try {
+          link.click();
+        } finally {
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), revokeDelayMs);
+        }
+      })().catch((error) => reportError(error));
+    });
+  }
+  function resourceFilename(href) {
+    const path = new URL(href, document.baseURI).pathname;
+    const name = path.slice(path.lastIndexOf("/") + 1);
+    try {
+      return decodeURIComponent(name);
+    } catch {
+      return name;
+    }
+  }
+
+  // src/fragment-links.ts
+  function installFragmentLinks() {
+    if (!location.href.startsWith("blob:null/"))
+      return;
+    const NativeURL = URL;
+    const pushState = history.pushState.bind(history);
+    const replaceState = history.replaceState.bind(history);
+    window.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const anchor = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+      if (!anchor || anchor.hasAttribute("download"))
+        return;
+      const targetName = anchor.getAttribute("target") ?? document.querySelector("base[target]")?.getAttribute("target") ?? "";
+      if (targetName !== "" && targetName.toLowerCase() !== "_self")
+        return;
+      const href = anchor.getAttribute("href");
+      if (!href?.startsWith("#"))
+        return;
+      const oldURL = location.href;
+      const nextURL = new NativeURL(href, oldURL);
+      event.preventDefault();
+      const changed = nextURL.href !== oldURL;
+      if (changed) {
+        pushState(null, "", nextURL.href);
+      } else {
+        replaceState(null, "", nextURL.href);
+      }
+      window.dispatchEvent(new PopStateEvent("popstate", { state: null }));
+      const target = fragmentTarget(nextURL.hash);
+      if (target) {
+        target.scrollIntoView();
+        if (target !== document.documentElement && (target instanceof HTMLElement || target instanceof SVGElement)) {
+          const hadTabIndex = target.hasAttribute("tabindex");
+          if (!hadTabIndex)
+            target.setAttribute("tabindex", "-1");
+          target.focus({ preventScroll: true });
+          if (!hadTabIndex)
+            target.removeAttribute("tabindex");
+        }
+      }
+      if (changed) {
+        queueMicrotask(() => window.dispatchEvent(new HashChangeEvent("hashchange", {
+          oldURL,
+          newURL: nextURL.href
+        })));
+      }
+    });
+  }
+  function fragmentTarget(hash) {
+    const bytes = hash.slice(1).replace(/%([0-9a-f]{2})/gi, (_match, hex) => String.fromCharCode(parseInt(hex, 16)));
+    const fragment = new TextDecoder().decode(Uint8Array.from(bytes, (byte) => byte.charCodeAt(0)));
+    if (fragment === "")
+      return document.documentElement;
+    const idTarget = document.getElementById(fragment);
+    if (idTarget)
+      return idTarget;
+    const namedTarget = Array.from(document.getElementsByName(fragment)).find((node) => node instanceof HTMLAnchorElement);
+    return namedTarget ?? (fragment.toLowerCase() === "top" ? document.documentElement : null);
+  }
+
+  // src/prelude.ts
+  (function installTunnel() {
+    installFragmentLinks();
+    let port = null;
+    let portReadyResolve = null;
+    const portReady = new Promise((res) => {
+      portReadyResolve = res;
+    });
+    const pending = new Map;
+    const openWs = new Map;
+    function newId() {
+      return Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    }
+    function bytesToB64(bytes) {
+      return bytesToBase64(bytes);
+    }
+    function b64ToBytes(b64) {
+      return base64ToBytes(b64);
+    }
+    async function httpReq(method, path, body, headers) {
+      const p = port ?? await portReady;
+      const id = newId();
+      const headerArr = [];
+      if (headers) {
+        const h = new Headers(headers);
+        h.forEach((v, k) => headerArr.push([k, v]));
+      }
+      let bodyB64 = "";
+      if (body != null && body !== "") {
+        let bytes;
+        if (typeof body === "string") {
+          bytes = new TextEncoder().encode(body);
+        } else if (body instanceof ArrayBuffer) {
+          bytes = new Uint8Array(body);
+        } else if (body instanceof Uint8Array) {
+          bytes = body;
+        } else if (body instanceof Blob) {
+          bytes = new Uint8Array(await body.arrayBuffer());
+        } else if (body instanceof FormData) {
+          const boundary = "----HatchBoundary" + Math.random().toString(36).slice(2);
+          let s = "";
+          for (const [k, v] of body.entries()) {
+            s += `--${boundary}\r
+Content-Disposition: form-data; name="${k}"`;
+            if (v instanceof File) {
+              s += `; filename="${v.name}"\r
+Content-Type: ${v.type || "application/octet-stream"}\r
+\r
+`;
+              const fb = new Uint8Array(await v.arrayBuffer());
+              s += new TextDecoder("latin1").decode(fb);
+            } else {
+              s += `\r
+\r
+${v}`;
+            }
+            s += `\r
+`;
+          }
+          s += `--${boundary}--\r
+`;
+          bytes = new TextEncoder().encode(s);
+          headerArr.push([
+            "content-type",
+            `multipart/form-data; boundary=${boundary}`
+          ]);
+        } else {
+          bytes = new TextEncoder().encode(String(body));
+        }
+        bodyB64 = bytesToB64(bytes);
+      }
+      return new Promise((resolve, reject) => {
+        pending.set(id, {
+          resolve: (msg) => {
+            if (msg.error) {
+              reject(new Error(msg.error.message ?? "tunnel error"));
+              return;
+            }
+            resolve({
+              status: msg.status,
+              headers: msg.headers,
+              bytes: msg.bodyB64 ? b64ToBytes(msg.bodyB64) : new Uint8Array(0)
+            });
+          },
+          reject
+        });
+        p.postMessage({
+          type: "http.req",
+          id,
+          method,
+          path,
+          headers: headerArr,
+          bodyB64
+        });
+      });
+    }
+    async function tunnelFetch(input, init) {
+      let urlStr;
+      let method = init?.method ?? "GET";
+      let headers = init?.headers;
+      let body = init?.body;
+      if (input instanceof Request) {
+        urlStr = input.url;
+        method = init?.method ?? input.method;
+        headers = init?.headers ?? input.headers;
+        if (body == null && input.body) {
+          body = await input.arrayBuffer();
+        }
+      } else {
+        urlStr = String(input);
+      }
+      if (isExternalUrl2(urlStr)) {
+        return originalFetch(input, init);
+      }
+      const relPath = normalizeToRelPath2(urlStr);
+      const r = await httpReq(method, relPath, body ?? null, headers);
+      const respHeaders = new Headers;
+      for (const [k, v] of r.headers ?? [])
+        respHeaders.set(k, v);
+      return new Response(r.bytes, {
+        status: r.status,
+        headers: respHeaders
+      });
+    }
+
+    class TunnelWebSocket extends EventTarget {
+      readyState = 0;
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSING = 2;
+      static CLOSED = 3;
+      CONNECTING = 0;
+      OPEN = 1;
+      CLOSING = 2;
+      CLOSED = 3;
+      url;
+      binaryType = "blob";
+      bufferedAmount = 0;
+      protocol = "";
+      extensions = "";
+      onopen = null;
+      onmessage = null;
+      onclose = null;
+      onerror = null;
+      _id;
+      constructor(urlIn, _protocols) {
+        super();
+        const urlStr = String(urlIn);
+        this.url = urlStr;
+        this._id = newId();
+        openWs.set(this._id, this);
+        const path = normalizeToRelPath2(urlStr);
+        (async () => {
+          const p = port ?? await portReady;
+          p.postMessage({ type: "ws.open", id: this._id, path });
+        })();
+      }
+      _handle(msg) {
+        if (msg.type === "ws.opened") {
+          this.readyState = 1;
+          const ev = new Event("open");
+          this.onopen?.(ev);
+          this.dispatchEvent(ev);
+        } else if (msg.type === "ws.message") {
+          const bytes = msg.dataB64 ? b64ToBytes(msg.dataB64) : new Uint8Array(0);
+          let data;
+          if (msg.binary) {
+            data = this.binaryType === "arraybuffer" ? bytes.buffer : new Blob([bytes]);
+          } else {
+            data = new TextDecoder().decode(bytes);
+          }
+          const ev = new MessageEvent("message", { data });
+          this.onmessage?.(ev);
+          this.dispatchEvent(ev);
+        } else if (msg.type === "ws.closed") {
+          this.readyState = 3;
+          const ev = new CloseEvent("close", {
+            code: msg.code ?? 1000,
+            reason: msg.reason ?? ""
+          });
+          this.onclose?.(ev);
+          this.dispatchEvent(ev);
+          openWs.delete(this._id);
+        } else if (msg.type === "ws.error") {
+          const ev = new Event("error");
+          this.onerror?.(ev);
+          this.dispatchEvent(ev);
+        }
+      }
+      send(data) {
+        (async () => {
+          const p = port ?? await portReady;
+          let bytes;
+          let binary = false;
+          if (typeof data === "string") {
+            bytes = new TextEncoder().encode(data);
+          } else if (data instanceof Blob) {
+            bytes = new Uint8Array(await data.arrayBuffer());
+            binary = true;
+          } else if (data instanceof ArrayBuffer) {
+            bytes = new Uint8Array(data);
+            binary = true;
+          } else if (ArrayBuffer.isView(data)) {
+            bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+            binary = true;
+          } else {
+            bytes = new TextEncoder().encode(String(data));
+          }
+          p.postMessage({
+            type: "ws.send",
+            id: this._id,
+            dataB64: bytesToB64(bytes),
+            binary
+          });
+        })();
+      }
+      close(code, reason) {
+        (async () => {
+          const p = port ?? await portReady;
+          p.postMessage({ type: "ws.close", id: this._id, code, reason });
+        })();
+      }
+      addEventListener(type, listener, options) {
+        super.addEventListener(type, listener, options);
+      }
+    }
+
+    class TunnelXHR extends EventTarget {
+      static UNSENT = 0;
+      static OPENED = 1;
+      static HEADERS_RECEIVED = 2;
+      static LOADING = 3;
+      static DONE = 4;
+      UNSENT = 0;
+      OPENED = 1;
+      HEADERS_RECEIVED = 2;
+      LOADING = 3;
+      DONE = 4;
+      readyState = 0;
+      status = 0;
+      statusText = "";
+      responseText = "";
+      response = null;
+      responseType = "";
+      responseURL = "";
+      withCredentials = false;
+      timeout = 0;
+      upload = new EventTarget;
+      onreadystatechange = null;
+      onload = null;
+      onerror = null;
+      onloadend = null;
+      onabort = null;
+      onprogress = null;
+      ontimeout = null;
+      _method = "GET";
+      _url = "";
+      _reqHeaders = [];
+      _respHeaders = [];
+      _aborted = false;
+      open(method, url) {
+        this._method = method;
+        this._url = url;
+        this.readyState = 1;
+        this.onreadystatechange?.();
+      }
+      setRequestHeader(name, value) {
+        this._reqHeaders.push([name, value]);
+      }
+      getAllResponseHeaders() {
+        return this._respHeaders.map(([k, v]) => `${k}: ${v}`).join(`\r
+`);
+      }
+      getResponseHeader(name) {
+        const lc = name.toLowerCase();
+        const hit = this._respHeaders.find(([k]) => k.toLowerCase() === lc);
+        return hit ? hit[1] : null;
+      }
+      abort() {
+        this._aborted = true;
+        this.readyState = 0;
+      }
+      send(body) {
+        if (isExternalUrl2(this._url)) {
+          const real = new originalXHR;
+          real.open(this._method, this._url);
+          for (const [k, v] of this._reqHeaders)
+            real.setRequestHeader(k, v);
+          real.onload = () => {
+            this.status = real.status;
+            this.responseText = real.responseText;
+            this.response = real.response;
+            this.readyState = 4;
+            this.onreadystatechange?.();
+            this.onload?.();
+            this.onloadend?.();
+            this.dispatchEvent(new Event("load"));
+          };
+          real.onerror = () => {
+            this.onerror?.();
+            this.dispatchEvent(new Event("error"));
+          };
+          real.send(body);
+          return;
+        }
+        const relPath = normalizeToRelPath2(this._url);
+        httpReq(this._method, relPath, body ?? null, this._reqHeaders).then((r) => {
+          if (this._aborted)
+            return;
+          this.status = r.status;
+          this._respHeaders = r.headers ?? [];
+          this.responseText = new TextDecoder().decode(r.bytes);
+          if (this.responseType === "arraybuffer") {
+            this.response = r.bytes.buffer;
+          } else if (this.responseType === "blob") {
+            this.response = new Blob([r.bytes]);
+          } else if (this.responseType === "json") {
+            try {
+              this.response = JSON.parse(this.responseText);
+            } catch {
+              this.response = null;
+            }
+          } else {
+            this.response = this.responseText;
+          }
+          this.readyState = 4;
+          this.onreadystatechange?.();
+          this.onload?.();
+          this.onloadend?.();
+          this.dispatchEvent(new Event("load"));
+        }, () => {
+          if (this._aborted)
+            return;
+          this.onerror?.();
+          this.dispatchEvent(new Event("error"));
+        });
+      }
+    }
+
+    class TunnelEventSource extends EventTarget {
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSED = 2;
+      readyState = 0;
+      url;
+      withCredentials = false;
+      onopen = null;
+      onmessage = null;
+      onerror = null;
+      constructor(url) {
+        super();
+        this.url = String(url);
+        (async () => {
+          try {
+            const relPath = normalizeToRelPath2(this.url);
+            const r = await httpReq("GET", relPath, null, [
+              ["accept", "text/event-stream"]
+            ]);
+            this.readyState = 1;
+            this.onopen?.(new Event("open"));
+            const text = new TextDecoder().decode(r.bytes);
+            for (const block of text.split(/\n\n/)) {
+              const data = block.split(`
+`).filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim()).join(`
+`);
+              if (data) {
+                const ev = new MessageEvent("message", { data });
+                this.onmessage?.(ev);
+                this.dispatchEvent(ev);
+              }
+            }
+            this.readyState = 2;
+          } catch {
+            this.onerror?.(new Event("error"));
+          }
+        })();
+      }
+      close() {
+        this.readyState = 2;
+      }
+    }
+    const SELF_HREF = (() => {
+      try {
+        return globalThis.location?.href ?? "";
+      } catch {
+        return "";
+      }
+    })();
+    const SELF_BASE_DIR = computeSelfBaseDir(SELF_HREF);
+    const objectUrls = new Set;
+    const objectUrlScripts = new Map;
+    function isSelfOriginUrl2(u) {
+      return isSelfOriginUrl(u, SELF_BASE_DIR, SELF_HREF, objectUrls);
+    }
+    function isExternalUrl2(u) {
+      return isExternalUrl(u, SELF_BASE_DIR, SELF_HREF, objectUrls);
+    }
+    function normalizeToRelPath2(u) {
+      return normalizeToRelPath(u, SELF_BASE_DIR);
+    }
+    const URL_ATTRS = new Set([
+      "src",
+      "srcset",
+      "href",
+      "poster",
+      "action",
+      "formaction",
+      "data",
+      "background",
+      "cite",
+      "longdesc",
+      "usemap",
+      "manifest"
+    ]);
+    const URL_STYLE_PROPS = new Set([
+      "background",
+      "backgroundImage",
+      "background-image",
+      "borderImage",
+      "border-image",
+      "borderImageSource",
+      "border-image-source",
+      "listStyle",
+      "list-style",
+      "listStyleImage",
+      "list-style-image",
+      "cursor",
+      "mask",
+      "maskImage",
+      "mask-image",
+      "webkitMask",
+      "-webkit-mask",
+      "webkitMaskImage",
+      "-webkit-mask-image",
+      "content",
+      "src"
+    ]);
+    const __BLOB_CACHE_MAX = 256;
+    const __BLOB_REVOKE_DELAY_MS = 30000;
+    const blobCache = new Map;
+    const blobStats = {
+      created: 0,
+      revoked: 0,
+      hits: 0,
+      misses: 0,
+      inFlightRevokes: 0
+    };
+    function __evictIfOverCap() {
+      while (blobCache.size > __BLOB_CACHE_MAX) {
+        const oldestKey = blobCache.keys().next().value;
+        if (oldestKey === undefined)
+          break;
+        const ent = blobCache.get(oldestKey);
+        blobCache.delete(oldestKey);
+        blobStats.inFlightRevokes++;
+        const t = setTimeout(() => {
+          ent.url.then((u) => {
+            if (typeof u === "string" && u.startsWith("blob:")) {
+              try {
+                URL.revokeObjectURL(u);
+                blobStats.revoked++;
+              } catch {}
+            }
+          }).catch(() => {}).finally(() => {
+            blobStats.inFlightRevokes--;
+          });
+        }, __BLOB_REVOKE_DELAY_MS);
+        ent.pendingRevoke = t;
+      }
+    }
+    function resolveToBlobUrl(rel) {
+      if (isExternalUrl2(rel))
+        return Promise.resolve(rel);
+      const hashIdx = rel.indexOf("#");
+      const pathPart = hashIdx >= 0 ? rel.slice(0, hashIdx) : rel;
+      const frag = hashIdx >= 0 ? rel.slice(hashIdx) : "";
+      const key = normalizeToRelPath2(pathPart);
+      let ent = blobCache.get(key);
+      if (ent) {
+        if (ent.pendingRevoke != null) {
+          clearTimeout(ent.pendingRevoke);
+          ent.pendingRevoke = undefined;
+          blobStats.inFlightRevokes--;
+        }
+        blobCache.delete(key);
+        blobCache.set(key, ent);
+        blobStats.hits++;
+      } else {
+        blobStats.misses++;
+        const url = httpReq("GET", blobRequestPath(key), null).then((r) => {
+          if (r.status < 200 || r.status >= 300) {
+            throw new Error(`Space resource returned HTTP ${r.status}`);
+          }
+          const ctHeader = r.headers.find(([k]) => k.toLowerCase() === "content-type");
+          const ct = ctHeader?.[1] ?? "application/octet-stream";
+          const blob = new Blob([r.bytes], { type: ct });
+          blobStats.created++;
+          return URL.createObjectURL(blob);
+        }).catch((error) => {
+          if (blobCache.get(key) === ent)
+            blobCache.delete(key);
+          throw error;
+        });
+        ent = { url };
+        blobCache.set(key, ent);
+        __evictIfOverCap();
+      }
+      return frag ? ent.url.then((b) => b + frag) : ent.url;
+    }
+    const HATCH_PIXEL_PREFIX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const HATCH_FRAG = "#hatch=";
+    function isHatchPlaceholder(url) {
+      return url.indexOf(HATCH_PIXEL_PREFIX + HATCH_FRAG) === 0;
+    }
+    function unwrapHatchPlaceholder(url) {
+      if (!isHatchPlaceholder(url))
+        return null;
+      return decodeURIComponent(url.slice((HATCH_PIXEL_PREFIX + HATCH_FRAG).length));
+    }
+    async function rewriteCssTextAsync(text) {
+      const re = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
+      const tasks = [];
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        tasks.push({ match: m[0], index: m.index, url: m[2].trim() });
+      }
+      if (tasks.length === 0)
+        return text;
+      const resolved = await Promise.all(tasks.map(async (t) => {
+        if (t.url.startsWith("blob:"))
+          return t.url;
+        const unwrapped = unwrapHatchPlaceholder(t.url);
+        if (unwrapped != null) {
+          try {
+            return await resolveToBlobUrl(unwrapped);
+          } catch {
+            return t.url;
+          }
+        }
+        if (isExternalUrl2(t.url))
+          return t.url;
+        try {
+          return await resolveToBlobUrl(t.url);
+        } catch {
+          return t.url;
+        }
+      }));
+      let out = "";
+      let last = 0;
+      tasks.forEach((t, i) => {
+        out += text.slice(last, t.index);
+        out += `url("${resolved[i]}")`;
+        last = t.index + t.match.length;
+      });
+      out += text.slice(last);
+      return out;
+    }
+    function rewriteCssText(text) {
+      return rewriteCssTextAsync(text);
+    }
+    const mediaSourceLoads = new WeakMap;
+    window.addEventListener("error", (event) => {
+      const source = event.target;
+      if (!event.isTrusted || !(source instanceof HTMLSourceElement) || !(source.parentElement instanceof HTMLMediaElement) || source.hasAttribute("src"))
+        return;
+      const state = mediaSourceLoads.get(source);
+      if (state === "pending" || state === undefined && source.hasAttribute("data-hatch-src")) {
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    function isElement(el) {
+      if (el instanceof Element)
+        return true;
+      const ownerWindow = el?.ownerDocument?.defaultView;
+      return ownerWindow != null && el instanceof ownerWindow.Element;
+    }
+    function setAttr(el, name, value, ...rest) {
+      if (!isElement(el)) {
+        return el.setAttribute(name, value, ...rest);
+      }
+      name = String(name);
+      if (value == null) {
+        if (name.toLowerCase() === "src" && el instanceof HTMLSourceElement) {
+          mediaSourceLoads.set(el, "settled");
+        }
+        try {
+          el.removeAttribute(name);
+        } catch {}
+        return;
+      }
+      const v = String(value);
+      const lcName = name.toLowerCase();
+      const tag = el.tagName?.toUpperCase();
+      if ((tag === "A" || tag === "BASE" || tag === "AREA") && lcName === "href") {
+        el.setAttribute(name, v);
+        return;
+      }
+      if (!URL_ATTRS.has(lcName) && lcName !== "style" && lcName !== "srcset") {
+        el.setAttribute(name, v);
+        return;
+      }
+      if (lcName === "srcset") {
+        const parts = v.split(",").map((s) => s.trim()).filter(Boolean);
+        Promise.all(parts.map(async (p) => {
+          const segs = p.split(/\s+/);
+          const url = segs[0];
+          const rest = segs.slice(1).join(" ");
+          if (isExternalUrl2(url))
+            return p;
+          const resolved = await resolveToBlobUrl(url);
+          return rest ? `${resolved} ${rest}` : resolved;
+        })).then((rebuilt) => {
+          try {
+            el.setAttribute("srcset", rebuilt.join(", "));
+          } catch {}
+        }, () => {
+          try {
+            el.dispatchEvent(new Event("error"));
+          } catch {}
+        });
+        return;
+      }
+      if (URL_ATTRS.has(lcName)) {
+        const isMediaSource = tag === "SOURCE" && lcName === "src";
+        if (isExternalUrl2(v)) {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          el.setAttribute(name, v);
+          return;
+        }
+        if (isMediaSource)
+          mediaSourceLoads.set(el, "pending");
+        if (tag === "IMG" || tag === "VIDEO" && lcName === "poster") {
+          el.setAttribute(name, TRANSPARENT_PIXEL);
+        }
+        resolveToBlobUrl(v).then((blobUrl) => {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          try {
+            el.setAttribute(name, blobUrl);
+            if (isMediaSource) {
+              const media = el.parentElement;
+              if (media instanceof HTMLMediaElement && media.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+                const nextSibling = el.nextSibling;
+                el.remove();
+                media.insertBefore(el, nextSibling);
+              }
+            }
+          } catch {}
+        }, () => {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          if (isMediaSource || tag === "IMG") {
+            el.dispatchEvent(new Event("error"));
+          }
+        });
+        return;
+      }
+      if (lcName === "style") {
+        setStyleAttr(el, v);
+        return;
+      }
+      el.setAttribute(name, v);
+    }
+    function setAttrNS(el, ns, name, value, ...rest) {
+      if (!isElement(el)) {
+        return el.setAttributeNS(ns, name, value, ...rest);
+      }
+      name = String(name);
+      if (value == null) {
+        try {
+          el.removeAttributeNS(ns ?? null, name);
+        } catch {}
+        return;
+      }
+      const v = String(value);
+      const lcName = name.split(":").pop().toLowerCase();
+      if (lcName === "href" && URL_ATTRS.has("href")) {
+        if (isExternalUrl2(v)) {
+          el.setAttributeNS(ns ?? null, name, v);
+          return;
+        }
+        resolveToBlobUrl(v).then((blobUrl) => {
+          try {
+            el.setAttributeNS(ns ?? null, name, blobUrl);
+          } catch {}
+        }, () => {});
+        return;
+      }
+      try {
+        el.setAttributeNS(ns ?? null, name, v);
+      } catch {}
+    }
+    function setUrlProp(el, name, value) {
+      if (isElement(el)) {
+        setAttr(el, name.toLowerCase(), value);
+      } else {
+        el[name] = value;
+      }
+      return value;
+    }
+    const TRANSPARENT_PIXEL = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const HTML_TAG_ATTRS = {
+      img: ["src", "srcset", "poster"],
+      image: ["href"],
+      video: ["src", "poster"],
+      audio: ["src"],
+      source: ["src", "srcset"],
+      script: ["src"],
+      link: ["href"],
+      iframe: ["src"],
+      embed: ["src"],
+      object: ["data"],
+      track: ["src"],
+      input: ["src"],
+      form: ["action"],
+      button: ["formaction"],
+      use: ["href"]
+    };
+    function rewriteHtmlString(html) {
+      return html.replace(/<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g, (m, tag, attrs) => {
+        const lc = String(tag).toLowerCase();
+        const candidates = HTML_TAG_ATTRS[lc];
+        if (!candidates)
+          return m;
+        let out = attrs;
+        for (const a of candidates) {
+          const re = new RegExp(`\\b${a}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, "i");
+          const matched = out.match(re);
+          if (!matched)
+            continue;
+          const value = matched[2] ?? matched[3] ?? matched[4] ?? "";
+          if (isExternalUrl2(value))
+            continue;
+          out = out.replace(re, `data-hatch-${a}="${value.replace(/"/g, "&quot;")}"`);
+        }
+        const styleRe = /\bstyle\s*=\s*("([^"]*)"|'([^']*)')/i;
+        const sm = out.match(styleRe);
+        if (sm) {
+          const value = sm[2] ?? sm[3] ?? "";
+          if (value.includes("url(")) {
+            out = out.replace(styleRe, `data-hatch-style="${value.replace(/"/g, "&quot;")}"`);
+          }
+        }
+        return `<${tag}${out}>`;
+      });
+    }
+    const HTML_URL_ATTRS_BY_TAG = {
+      IMG: ["src", "srcset", "poster"],
+      IMAGE: ["href"],
+      VIDEO: ["src", "poster"],
+      AUDIO: ["src"],
+      SOURCE: ["src", "srcset"],
+      SCRIPT: ["src"],
+      LINK: ["href"],
+      IFRAME: ["src"],
+      EMBED: ["src"],
+      OBJECT: ["data"],
+      TRACK: ["src"],
+      INPUT: ["src"],
+      FORM: ["action"],
+      BUTTON: ["formaction"],
+      USE: ["href", "xlink:href"]
+    };
+    function rewriteSubtreeForTunnel(root) {
+      if (!root)
+        return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+      let n = walker.currentNode;
+      if (root.nodeType === 1)
+        processOne(root);
+      while (n = walker.nextNode()) {
+        processOne(n);
+      }
+    }
+    function processOne(el) {
+      const tag = (el.tagName ?? "").toUpperCase();
+      const attrs = HTML_URL_ATTRS_BY_TAG[tag];
+      if (attrs) {
+        for (const a of attrs) {
+          const v = el.getAttribute(a);
+          if (v == null)
+            continue;
+          if (isExternalUrl2(v))
+            continue;
+          el.setAttribute("data-hatch-" + a, v);
+          el.removeAttribute(a);
+        }
+      }
+      const style = el.getAttribute("style");
+      if (style && style.includes("url(")) {
+        el.setAttribute("data-hatch-style", style);
+        el.removeAttribute("style");
+      }
+    }
+    function parseAndCleanHtml(html) {
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      rewriteSubtreeForTunnel(tpl.content);
+      return tpl.content;
+    }
+    function setInnerHTML(el, html, which = "innerHTML") {
+      const s = html == null ? "" : String(html);
+      if (which === "innerHTML" && typeof el.tagName === "string" && el.tagName.toUpperCase() === "TEMPLATE") {
+        try {
+          el.innerHTML = s;
+        } catch {}
+        return;
+      }
+      if (which === "outerHTML") {
+        const frag = parseAndCleanHtml(s);
+        const wrap = document.createElement("div");
+        wrap.appendChild(frag);
+        try {
+          el.outerHTML = wrap.innerHTML;
+        } catch {}
+        queueMicrotask(() => processDataHatchAttrs(document.body));
+        return;
+      }
+      const frag = parseAndCleanHtml(s);
+      try {
+        while (el.firstChild)
+          el.removeChild(el.firstChild);
+        el.appendChild(frag);
+      } catch {}
+      queueMicrotask(() => processDataHatchAttrs(el));
+    }
+    function insertAdjacentHTMLT(el, position, html) {
+      const s = html == null ? "" : String(html);
+      const frag = parseAndCleanHtml(s);
+      const wrap = document.createElement("template");
+      wrap.content.appendChild(frag);
+      try {
+        el.insertAdjacentHTML(position, wrap.innerHTML);
+      } catch {}
+      queueMicrotask(() => processDataHatchAttrs(document.body));
+    }
+    function processDataHatchAttrs(root) {
+      const SELECTORS = "[data-hatch-src], [data-hatch-href], [data-hatch-srcset], [data-hatch-poster], [data-hatch-action], [data-hatch-data], [data-hatch-style]";
+      root.querySelectorAll(SELECTORS).forEach((el) => {
+        const attrs = el.getAttributeNames();
+        for (const a of attrs) {
+          if (!a.startsWith("data-hatch-"))
+            continue;
+          const real = a.slice("data-hatch-".length);
+          const value = el.getAttribute(a) ?? "";
+          el.removeAttribute(a);
+          if (real === "style")
+            setStyleAttr(el, value);
+          else
+            setAttr(el, real, value);
+        }
+      });
+    }
+    const styleProxyCache = new WeakMap;
+    function getStyle(el) {
+      if (el == null)
+        return el;
+      let real;
+      try {
+        real = el.style;
+      } catch {
+        return;
+      }
+      if (real == null || typeof real !== "object" && typeof real !== "function") {
+        return real;
+      }
+      let proxy = styleProxyCache.get(real);
+      if (proxy)
+        return proxy;
+      proxy = new Proxy(real, {
+        get(target, prop, _receiver) {
+          const v = Reflect.get(target, prop, target);
+          if (typeof v === "function")
+            return v.bind(target);
+          return v;
+        },
+        set(target, prop, value) {
+          if (typeof prop === "string") {
+            setStyle(el, prop, value);
+            return true;
+          }
+          return Reflect.set(target, prop, value, target);
+        }
+      });
+      styleProxyCache.set(real, proxy);
+      return proxy;
+    }
+    function setStyle(el, propName, value) {
+      const v = value == null ? "" : String(value);
+      if (propName.startsWith("--")) {
+        rewriteCssText(v).then((rewritten) => {
+          try {
+            el.style.setProperty(propName, rewritten);
+          } catch {}
+        });
+        return;
+      }
+      if (URL_STYLE_PROPS.has(propName) && v.includes("url(")) {
+        rewriteCssText(v).then((rewritten) => {
+          try {
+            el.style[propName] = rewritten;
+          } catch {}
+        });
+        return;
+      }
+      try {
+        el.style[propName] = v;
+      } catch {}
+    }
+    function setStyleAttr(el, attrValue) {
+      if (!attrValue.includes("url(")) {
+        el.setAttribute("style", attrValue);
+        return;
+      }
+      rewriteCssText(attrValue).then((rewritten) => {
+        try {
+          el.setAttribute("style", rewritten);
+        } catch {}
+      });
+    }
+    function setStyleText(styleEl, text) {
+      if (!(styleEl instanceof HTMLStyleElement)) {
+        try {
+          styleEl.textContent = text;
+        } catch {}
+        return;
+      }
+      if (!text.includes("url(")) {
+        styleEl.textContent = text;
+        return;
+      }
+      rewriteCssText(text).then((rewritten) => {
+        try {
+          styleEl.textContent = rewritten;
+        } catch {}
+      });
+    }
+    function tunnelImage(_w, _h) {
+      const img = new originalImage;
+      const desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+      if (desc?.set) {
+        const origSet = desc.set;
+        const origGet = desc.get;
+        Object.defineProperty(img, "src", {
+          configurable: true,
+          get() {
+            return origGet.call(img);
+          },
+          set(v) {
+            if (v == null)
+              return origSet.call(img, "");
+            const s = String(v);
+            if (isExternalUrl2(s))
+              return origSet.call(img, s);
+            resolveToBlobUrl(s).then((b) => origSet.call(img, b), () => origSet.call(img, s));
+          }
+        });
+      }
+      return img;
+    }
+    function tunnelSendBeacon(url, data) {
+      tunnelFetch(url, { method: "POST", body: data, keepalive: true }).catch(() => {});
+      return true;
+    }
+    function tunnelWorker(url, options) {
+      const own = ownObjectUrl(url, objectUrls);
+      if (own === null || typeof originalWorker !== "function") {
+        throw new Error("[__tunnel] new Worker() is not supported in Muse Spaces.");
+      }
+      const script = objectUrlScripts.get(own);
+      return new originalWorker(script === undefined ? own : originalCreateObjectURL(workerScriptBlob(script)), options);
+    }
+    function tunnelImport(spec) {
+      throw new Error("[__tunnel] dynamic import() of '" + String(spec) + "' is not supported in Muse Spaces.");
+    }
+    function installCssObserver() {
+      try {
+        const proto = window.CSSStyleSheet?.prototype;
+        if (proto) {
+          const origInsertRule = proto.insertRule;
+          proto.insertRule = function(rule, index) {
+            if (typeof rule === "string" && rule.includes("url(")) {
+              const idx = origInsertRule.call(this, rule, index);
+              rewriteCssText(rule).then((rewritten) => {
+                if (rewritten !== rule) {
+                  try {
+                    this.deleteRule(idx);
+                    origInsertRule.call(this, rewritten, idx);
+                  } catch {}
+                }
+              });
+              return idx;
+            }
+            return origInsertRule.call(this, rule, index);
+          };
+          const origReplace = proto.replace;
+          if (origReplace) {
+            proto.replace = function(text) {
+              if (typeof text === "string" && text.includes("url(")) {
+                return rewriteCssText(text).then((rewritten) => origReplace.call(this, rewritten));
+              }
+              return origReplace.call(this, text);
+            };
+          }
+          const origReplaceSync = proto.replaceSync;
+          if (origReplaceSync) {
+            proto.replaceSync = function(text) {
+              if (typeof text === "string" && text.includes("url(")) {
+                const ret = origReplaceSync.call(this, text);
+                rewriteCssText(text).then((rewritten) => {
+                  try {
+                    origReplaceSync.call(this, rewritten);
+                  } catch {}
+                });
+                return ret;
+              }
+              return origReplaceSync.call(this, text);
+            };
+          }
+        }
+      } catch (e) {}
+      function sweepSheet(sheet) {
+        try {
+          const rules = sheet.cssRules;
+          for (let i = 0;i < rules.length; i++) {
+            const rule = rules[i];
+            const txt = rule.cssText;
+            if (txt && (txt.includes(HATCH_FRAG) || txt.includes("url(") && !/url\(\s*["']?(blob:|https?:|data:image\/gif;base64,R0)/.test(txt))) {
+              rewriteCssText(txt).then((rewritten) => {
+                if (rewritten !== txt) {
+                  try {
+                    sheet.deleteRule(i);
+                    sheet.insertRule(rewritten, i);
+                  } catch {}
+                }
+              });
+            }
+          }
+        } catch {}
+      }
+      function sweepAll() {
+        for (const sheet of Array.from(document.styleSheets)) {
+          sweepSheet(sheet);
+        }
+      }
+      const mo = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          for (const node of Array.from(m.addedNodes)) {
+            if (node instanceof HTMLStyleElement) {
+              const txt = node.textContent ?? "";
+              if (txt.includes("url(")) {
+                rewriteCssText(txt).then((rewritten) => {
+                  if (rewritten !== txt) {
+                    try {
+                      node.textContent = rewritten;
+                    } catch {}
+                  }
+                });
+              }
+            } else if (node instanceof HTMLLinkElement && node.rel === "stylesheet") {
+              node.addEventListener("load", () => sweepSheet(node.sheet), { once: true });
+            }
+          }
+        }
+      });
+      mo.observe(document, { subtree: true, childList: true });
+      Promise.resolve().then(sweepAll);
+      setTimeout(sweepAll, 0);
+      setTimeout(sweepAll, 50);
+      setTimeout(sweepAll, 250);
+    }
+    function rewriteAuthoredHtml() {
+      const SELECTORS = "[data-hatch-src], [data-hatch-href], [data-hatch-srcset]";
+      document.querySelectorAll(SELECTORS).forEach((el) => {
+        const src = el.getAttribute("data-hatch-src");
+        const href = el.getAttribute("data-hatch-href");
+        const srcset = el.getAttribute("data-hatch-srcset");
+        if (src)
+          setAttr(el, "src", src);
+        if (href)
+          setAttr(el, "href", href);
+        if (srcset)
+          setAttr(el, "srcset", srcset);
+      });
+    }
+    let historyUrlWarned = false;
+    function warnHistoryUrlDropped(method, url) {
+      if (url === undefined || url === null)
+        return;
+      if (historyUrlWarned)
+        return;
+      historyUrlWarned = true;
+      try {
+        console.warn("[__tunnel] history." + method + "() was called with a URL; the URL was ignored. A Muse web artifact " + "renders in an opaque origin with no navigable URL of its own, so " + "the browser rejects any URL change. State kept in the URL will not " + "persist or survive a reload — keep it in component state, or in " + "the artifact's database through a server action.");
+      } catch {}
+    }
+    const originalFetch = globalThis.fetch?.bind(globalThis) ?? (() => {
+      throw new Error("no native fetch");
+    });
+    const originalXHR = globalThis.XMLHttpRequest;
+    const originalWorker = globalThis.Worker;
+    const originalCreateObjectURL = URL.createObjectURL.bind(URL);
+    const originalImage = globalThis.Image;
+    const tunnel = {
+      fetch: tunnelFetch,
+      XHR: TunnelXHR,
+      WebSocket: TunnelWebSocket,
+      EventSource: TunnelEventSource,
+      Image: tunnelImage,
+      Worker: tunnelWorker,
+      import: tunnelImport,
+      sendBeacon: tunnelSendBeacon,
+      setAttr,
+      setAttrNS,
+      setUrlProp,
+      setStyle,
+      getStyle,
+      setStyleAttr,
+      setStyleText,
+      setInnerHTML,
+      insertAdjacentHTML: insertAdjacentHTMLT,
+      rewriteCssText,
+      resolveToBlobUrl,
+      processDataHatchAttrs,
+      rewriteHtmlString,
+      _resolveUrlString: (v) => v,
+      _resolveCssValue: (v) => v,
+      _resolveCssText: (v) => v,
+      _resolveStyleProp: (v) => v,
+      _importMeta: {
+        get url() {
+          return importMetaUrl(SELF_HREF, SELF_BASE_DIR);
+        }
+      },
+      _state: {
+        get port() {
+          return port;
+        },
+        get inFlight() {
+          return pending.size;
+        },
+        get blobCacheSize() {
+          return blobCache.size;
+        },
+        get blobStats() {
+          return { ...blobStats };
+        }
+      }
+    };
+    globalThis.__tunnel = tunnel;
+    window.__tunnel = tunnel;
+    try {
+      globalThis.fetch = tunnelFetch;
+      window.fetch = tunnelFetch;
+      globalThis.XMLHttpRequest = TunnelXHR;
+      window.XMLHttpRequest = TunnelXHR;
+      globalThis.WebSocket = TunnelWebSocket;
+      window.WebSocket = TunnelWebSocket;
+      globalThis.EventSource = TunnelEventSource;
+      window.EventSource = TunnelEventSource;
+      const nav = globalThis.navigator;
+      if (nav && typeof nav.sendBeacon === "function") {
+        nav.sendBeacon = (url, data) => tunnelSendBeacon(url, data);
+      }
+      const NativeURL = globalThis.URL;
+      const TunnelURL = function(url, base) {
+        return resolveTunnelUrl(url, base, SELF_HREF, NativeURL);
+      };
+      TunnelURL.prototype = NativeURL.prototype;
+      for (const k of Object.getOwnPropertyNames(NativeURL)) {
+        if (k === "prototype" || k === "length" || k === "name")
+          continue;
+        try {
+          TunnelURL[k] = NativeURL[k];
+        } catch {}
+      }
+      globalThis.URL = TunnelURL;
+      window.URL = TunnelURL;
+    } catch {}
+    try {
+      const hist = globalThis.history;
+      if (hist && typeof hist.pushState === "function" && typeof hist.replaceState === "function") {
+        const nativePushState = hist.pushState.bind(hist);
+        const nativeReplaceState = hist.replaceState.bind(hist);
+        hist.pushState = function(state, title, url) {
+          warnHistoryUrlDropped("pushState", url);
+          return nativePushState(state, title ?? "");
+        };
+        hist.replaceState = function(state, title, url) {
+          warnHistoryUrlDropped("replaceState", url);
+          return nativeReplaceState(state, title ?? "");
+        };
+      }
+    } catch {}
+    try {
+      const nativeCreateObjectURL = URL.createObjectURL.bind(URL);
+      const nativeRevokeObjectURL = URL.revokeObjectURL.bind(URL);
+      URL.createObjectURL = function(obj) {
+        const created = nativeCreateObjectURL(obj);
+        try {
+          objectUrls.add(created);
+          if (isWorkerScriptBlob(obj))
+            objectUrlScripts.set(created, obj);
+        } catch {}
+        return created;
+      };
+      URL.revokeObjectURL = function(objectUrl) {
+        try {
+          objectUrls.delete(objectUrl);
+          objectUrlScripts.delete(objectUrl);
+        } catch {}
+        nativeRevokeObjectURL(objectUrl);
+      };
+    } catch {}
+    const announceEpoch = Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    let announceTimer = null;
+    function announce() {
+      try {
+        window.parent.postMessage({ type: "bundle:ready", epoch: announceEpoch }, "*");
+      } catch {}
+    }
+    function startAnnouncing() {
+      announce();
+      announceTimer = setInterval(() => {
+        if (port != null) {
+          if (announceTimer != null)
+            clearInterval(announceTimer);
+          announceTimer = null;
+          return;
+        }
+        announce();
+      }, 120);
+    }
+    function onParentMessage(ev) {
+      const data = ev.data;
+      if (!data || typeof data !== "object")
+        return;
+      if (data.type === "bundle:init-port" && ev.ports && ev.ports[0]) {
+        if (port != null)
+          return;
+        if (announceTimer != null) {
+          clearInterval(announceTimer);
+          announceTimer = null;
+        }
+        port = ev.ports[0];
+        port.onmessage = (pe) => {
+          const msg = pe.data;
+          if (!msg || typeof msg !== "object")
+            return;
+          if (msg.type === "http.res") {
+            const ent = pending.get(msg.id);
+            if (ent) {
+              pending.delete(msg.id);
+              ent.resolve(msg);
+            }
+          } else if (msg.type === "ws.opened" || msg.type === "ws.message" || msg.type === "ws.closed" || msg.type === "ws.error") {
+            openWs.get(msg.id)?._handle(msg);
+          }
+        };
+        port.start?.();
+        portReadyResolve?.(port);
+        installCssObserver();
+        rewriteAuthoredHtml();
+        try {
+          window.parent.postMessage({ type: "bundle:port-attached" }, "*");
+        } catch {}
+      }
+    }
+    window.addEventListener("message", onParentMessage);
+    installDownloadLinks(tunnelFetch, isExternalUrl2, __BLOB_REVOKE_DELAY_MS);
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+      startAnnouncing();
+    } else {
+      document.addEventListener("DOMContentLoaded", startAnnouncing);
+    }
+  })();
+})();
+
+;
+var PRODUTOS = [{
+  id: 1,
+  nome: "Fone Bluetooth com cancelamento de ruído",
+  cat: "Eletrônicos",
+  preco: 249.90,
+  antigo: 399.90,
+  estoque: 14,
+  nota: 4.8,
+  avaliacoes: 2314,
+  icone: "fone",
+  cor: "#dbeafe",
+  selo: "-38%",
+  desc: "Até 40h de bateria, Bluetooth 5.3, microfone para chamadas e estojo de carga rápida."
+}, {
+  id: 2,
+  nome: "Smartwatch com monitor de saúde e GPS",
+  cat: "Eletrônicos",
+  preco: 329.90,
+  antigo: 499.90,
+  estoque: 9,
+  nota: 4.7,
+  avaliacoes: 1876,
+  icone: "relogio",
+  cor: "#e0e7ff",
+  selo: "-34%",
+  desc: "Mede batimentos, sono e oxigênio no sangue. Resistente à água e bateria para 10 dias."
+}, {
+  id: 3,
+  nome: "Caixa de som portátil à prova d'água",
+  cat: "Eletrônicos",
+  preco: 179.90,
+  antigo: 259.90,
+  estoque: 22,
+  nota: 4.9,
+  avaliacoes: 3421,
+  icone: "caixa-som",
+  cor: "#cffafe",
+  selo: "Mais vendido",
+  desc: "Som potente de 20W, 18h de reprodução e proteção IPX7 para praia e piscina."
+}, {
+  id: 4,
+  nome: "Teclado mecânico RGB para jogos e trabalho",
+  cat: "Eletrônicos",
+  preco: 219.90,
+  antigo: null,
+  estoque: 7,
+  nota: 4.6,
+  avaliacoes: 964,
+  icone: "teclado",
+  cor: "#ede9fe",
+  selo: "",
+  desc: "Switches silenciosos, layout ABNT2 e iluminação RGB ajustável."
+}, {
+  id: 5,
+  nome: "Luminária de mesa articulada LED",
+  cat: "Casa",
+  preco: 89.90,
+  antigo: 139.90,
+  estoque: 31,
+  nota: 4.7,
+  avaliacoes: 1204,
+  icone: "luminaria",
+  cor: "#fef3c7",
+  selo: "-36%",
+  desc: "Três temperaturas de cor, braço articulado e carregamento USB."
+}, {
+  id: 6,
+  nome: "Cadeira ergonômica com apoio lombar",
+  cat: "Casa",
+  preco: 649.90,
+  antigo: 899.90,
+  estoque: 5,
+  nota: 4.8,
+  avaliacoes: 743,
+  icone: "cadeira",
+  cor: "#dcfce7",
+  selo: "-28%",
+  desc: "Encosto em tela respirável, ajuste de altura e braços reguláveis. Suporta até 120 kg."
+}, {
+  id: 7,
+  nome: "Panela de pressão elétrica 5L digital",
+  cat: "Casa",
+  preco: 399.90,
+  antigo: 549.90,
+  estoque: 11,
+  nota: 4.9,
+  avaliacoes: 2087,
+  icone: "panela",
+  cor: "#ffe4e6",
+  selo: "-27%",
+  desc: "10 funções programáveis: arroz, feijão, carnes e sopas prontos sem vigiar o fogão."
+}, {
+  id: 8,
+  nome: "Kit com 3 plantas decorativas para interiores",
+  cat: "Casa",
+  preco: 59.90,
+  antigo: 89.90,
+  estoque: 40,
+  nota: 4.5,
+  avaliacoes: 512,
+  icone: "planta",
+  cor: "#d1fae5",
+  selo: "",
+  desc: "Plantas fáceis de cuidar em vasos de cerâmica. Deixam qualquer ambiente mais vivo."
+}, {
+  id: 9,
+  nome: "Tênis de corrida leve e respirável",
+  cat: "Moda",
+  preco: 199.90,
+  antigo: 299.90,
+  estoque: 18,
+  nota: 4.7,
+  avaliacoes: 1654,
+  icone: "tenis",
+  cor: "#ffedd5",
+  selo: "-33%",
+  desc: "Solado com amortecimento macio e tecido que ventila. Do 34 ao 44."
+}, {
+  id: 10,
+  nome: "Mochila antifurto com porta USB",
+  cat: "Moda",
+  preco: 129.90,
+  antigo: 189.90,
+  estoque: 26,
+  nota: 4.8,
+  avaliacoes: 2930,
+  icone: "mochila",
+  cor: "#e2e8f0",
+  selo: "-32%",
+  desc: "Compartimento para notebook de 15,6\", bolso escondido e tecido repelente à água."
+}, {
+  id: 11,
+  nome: "Camiseta básica de algodão premium",
+  cat: "Moda",
+  preco: 49.90,
+  antigo: 79.90,
+  estoque: 60,
+  nota: 4.6,
+  avaliacoes: 4210,
+  icone: "camiseta",
+  cor: "#f1f5f9",
+  selo: "Leve 3, pague 2",
+  desc: "Algodão penteado que não desbota nem encolhe. Várias cores, do P ao GG."
+}, {
+  id: 12,
+  nome: "Óculos de sol com proteção UV400",
+  cat: "Moda",
+  preco: 79.90,
+  antigo: 129.90,
+  estoque: 34,
+  nota: 4.5,
+  avaliacoes: 888,
+  icone: "oculos",
+  cor: "#fef9c3",
+  selo: "",
+  desc: "Lentes polarizadas, armação leve e estojo rígido incluso."
+}, {
+  id: 13,
+  nome: "Par de halteres ajustáveis 2×10 kg",
+  cat: "Esporte",
+  preco: 289.90,
+  antigo: 389.90,
+  estoque: 8,
+  nota: 4.8,
+  avaliacoes: 1102,
+  icone: "halteres",
+  cor: "#fee2e2",
+  selo: "-26%",
+  desc: "Anilhas removíveis para treinar em casa sem ocupar espaço."
+}, {
+  id: 14,
+  nome: "Garrafa térmica inox 1L — gelada por 24h",
+  cat: "Esporte",
+  preco: 69.90,
+  antigo: 99.90,
+  estoque: 45,
+  nota: 4.9,
+  avaliacoes: 5302,
+  icone: "garrafa",
+  cor: "#ccfbf1",
+  selo: "Mais vendido",
+  desc: "Parede dupla a vácuo: água gelada o dia todo e café quente por 12h."
+}, {
+  id: 15,
+  nome: "Kit skincare completo — limpeza e hidratação",
+  cat: "Beleza",
+  preco: 119.90,
+  antigo: 179.90,
+  estoque: 19,
+  nota: 4.7,
+  avaliacoes: 1765,
+  icone: "creme",
+  cor: "#fce7f3",
+  selo: "-33%",
+  desc: "Sabonete facial, sérum de vitamina C e hidratante para todos os tipos de pele."
+}, {
+  id: 16,
+  nome: "Perfume importado 100 ml — fragrância marcante",
+  cat: "Beleza",
+  preco: 259.90,
+  antigo: 349.90,
+  estoque: 6,
+  nota: 4.8,
+  avaliacoes: 967,
+  icone: "perfume",
+  cor: "#fae8ff",
+  selo: "",
+  desc: "Fixação de até 12h com notas amadeiradas e cítricas. Original lacrado."
+}];
+var CUPOM = {
+  codigo: "BEMVINDO10",
+  desconto: 0.10
+};
+var FRETE_GRATIS_ACIMA = 199,
+  FRETE = 19.90,
+  DESCONTO_PIX = 0.05;
+var ICONES = {
+  "fone": '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/><path d="M19 21a4 4 0 0 1-4 2h-2"/>',
+  "relogio": '<circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 2M9 3.5 9.6 6M15 3.5 14.4 6M9 20.5l.6-2.5M15 20.5l-.6-2.5"/>',
+  "caixa-som": '<rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="15" r="3.4"/><circle cx="12" cy="7.5" r="1.4"/>',
+  "teclado": '<rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6 10.5h.01M10 10.5h.01M14 10.5h.01M18 10.5h.01M6 14h.01M18 14h.01M9 14h6"/>',
+  "luminaria": '<path d="M9 3h6l3 7H6z"/><path d="M12 10v7M8 21h8M12 17v4"/>',
+  "cadeira": '<path d="M7 3v9M7 12h10v3H7zM7 15v6M17 15v6M7 18h10"/><path d="M7 7h6a4 4 0 0 1 4 4"/>',
+  "panela": '<path d="M4 10h16v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M4 10c2-3 5-4 8-4s6 1 8 4M12 3v3M2 13h2M20 13h2"/>',
+  "planta": '<path d="M12 21v-8"/><path d="M12 13C12 9 9 6 5 6c0 4 3 7 7 7zM12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M7 21h10"/>',
+  "tenis": '<path d="M3 17c4 0 7-1 9-4l2-3 3 3c2 1 4 2 4 4H3z"/><path d="M3 20h18M13 8l3 2M11 11l3 2"/>',
+  "mochila": '<path d="M6 21V9a6 6 0 0 1 12 0v12z"/><path d="M9 21v-6h6v6M9.5 6.5a2.5 2.5 0 0 1 5 0"/>',
+  "camiseta": '<path d="M8 4 3 8l3 3 2-1v10h8V10l2 1 3-3-5-4a4 4 0 0 1-8 0z"/>',
+  "oculos": '<circle cx="7" cy="14" r="3.4"/><circle cx="17" cy="14" r="3.4"/><path d="M10.4 14h3.2M3.6 13 2 8M20.4 13 22 8"/>',
+  "halteres": '<path d="M7 8v8M4.5 10v4M17 8v8M19.5 10v4M7 12h10"/>',
+  "garrafa": '<path d="M10 3h4M10.5 3v4L9 9v10a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V9l-1.5-2V3"/><path d="M9 14h6"/>',
+  "creme": '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M7 10V7h10v3M10 15h4"/>',
+  "perfume": '<rect x="7" y="10" width="10" height="11" rx="2"/><path d="M10 10V7h4v3M9 4h6v3H9z"/><circle cx="12" cy="15.5" r="2"/>'
+};
+function icone(nome) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="#0b4a36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONES[nome] || ICONES["mochila"]) + '</svg>';
+}
+var carrinho = {};
+var favoritos = {};
+var categoriaAtual = "Todos",
+  busca = "",
+  ordem = "relevancia",
+  soFavoritos = false;
+var cupomAplicado = false;
+function $(id) {
+  return document.getElementById(id);
+}
+function dinheiro(v) {
+  return v.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+}
+function produto(id) {
+  return PRODUTOS.filter(function (p) {
+    return p.id === id;
+  })[0];
+}
+function toast(msg) {
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function () {
+    t.classList.remove("show");
+  }, 2600);
+}
+function categorias() {
+  var lista = ["Todos"];
+  PRODUTOS.forEach(function (p) {
+    if (lista.indexOf(p.cat) < 0) lista.push(p.cat);
+  });
+  return lista;
+}
+function renderChips() {
+  __tunnel.setInnerHTML($("chips"), categorias().map(function (c) {
+    return '<button type="button" class="chip' + (c === categoriaAtual && !soFavoritos ? " active" : "") + '" data-cat="' + c + '">' + c + '</button>';
+  }).join(""), "innerHTML");
+  Array.prototype.forEach.call($("chips").children, function (btn) {
+    btn.onclick = function () {
+      categoriaAtual = btn.getAttribute("data-cat");
+      soFavoritos = false;
+      renderChips();
+      renderGrid();
+    };
+  });
+}
+function filtrados() {
+  var lista = PRODUTOS.filter(function (p) {
+    if (soFavoritos && !favoritos[p.id]) return false;
+    if (categoriaAtual !== "Todos" && p.cat !== categoriaAtual) return false;
+    if (busca && (p.nome + " " + p.cat).toLowerCase().indexOf(busca) < 0) return false;
+    return true;
+  });
+  if (ordem === "menor") lista.sort(function (a, b) {
+    return a.preco - b.preco;
+  });
+  if (ordem === "maior") lista.sort(function (a, b) {
+    return b.preco - a.preco;
+  });
+  if (ordem === "avaliacao") lista.sort(function (a, b) {
+    return b.nota - a.nota;
+  });
+  return lista;
+}
+function renderGrid() {
+  var lista = filtrados();
+  $("catalogTitle").textContent = soFavoritos ? "Seus favoritos" : categoriaAtual === "Todos" ? "Todos os produtos" : categoriaAtual;
+  $("catalogCount").textContent = lista.length + (lista.length === 1 ? " produto" : " produtos");
+  if (!lista.length) {
+    __tunnel.setInnerHTML($("grid"), '<div class="empty"><b>Nada por aqui</b>' + (soFavoritos ? "Toque no coração de um produto para favoritar." : "Tente outra busca ou categoria.") + '</div>', "innerHTML");
+    return;
+  }
+  __tunnel.setInnerHTML($("grid"), lista.map(function (p) {
+    var semEstoque = p.estoque <= 0;
+    return '<article class="card">' + '<div class="art" style="background:' + p.cor + '">' + icone(p.icone) + (p.selo ? '<span class="badge">' + p.selo + '</span>' : '') + '<button type="button" class="fav' + (favoritos[p.id] ? " on" : "") + '" data-fav="' + p.id + '" aria-label="Favoritar ' + p.nome + '">' + (favoritos[p.id] ? "♥" : "♡") + '</button>' + '</div><div class="body">' + '<span class="cat">' + p.cat + '</span><h3>' + p.nome + '</h3>' + '<span class="stars">★ ' + p.nota.toFixed(1).replace(".", ",") + ' <span>(' + p.avaliacoes.toLocaleString("pt-BR") + ')</span></span>' + (p.antigo ? '<span class="old">' + dinheiro(p.antigo) + '</span>' : '') + '<span class="price">' + dinheiro(p.preco) + '</span>' + '<span class="pix">' + dinheiro(p.preco * (1 - DESCONTO_PIX)) + ' no Pix</span>' + '<span class="stock' + (p.estoque <= 8 ? " low" : "") + '">' + (semEstoque ? "Esgotado" : p.estoque <= 8 ? "Só restam " + p.estoque + " em estoque" : "Em estoque") + '</span>' + '<div class="actions"><button type="button" class="add" data-add="' + p.id + '"' + (semEstoque ? " disabled" : "") + '>' + (semEstoque ? "Esgotado" : "Adicionar") + '</button>' + '<button type="button" class="details" data-detail="' + p.id + '">Detalhes</button></div>' + '</div></article>';
+  }).join(""), "innerHTML");
+  ligarBotoes($("grid"));
+}
+function ligarBotoes(raiz) {
+  Array.prototype.forEach.call(raiz.querySelectorAll("[data-add]"), function (b) {
+    b.onclick = function () {
+      adicionar(+b.getAttribute("data-add"), 1);
+    };
+  });
+  Array.prototype.forEach.call(raiz.querySelectorAll("[data-fav]"), function (b) {
+    b.onclick = function () {
+      var id = +b.getAttribute("data-fav");
+      favoritos[id] = !favoritos[id];
+      atualizarContadores();
+      renderGrid();
+      toast(favoritos[id] ? "Adicionado aos favoritos ♥" : "Removido dos favoritos");
+    };
+  });
+  Array.prototype.forEach.call(raiz.querySelectorAll("[data-detail]"), function (b) {
+    b.onclick = function () {
+      abrirDetalhes(+b.getAttribute("data-detail"));
+    };
+  });
+}
+function adicionar(id, qtd) {
+  var p = produto(id),
+    atual = carrinho[id] || 0;
+  if (atual + qtd > p.estoque) {
+    toast("Estoque máximo deste produto: " + p.estoque);
+    return;
+  }
+  carrinho[id] = atual + qtd;
+  atualizarContadores();
+  renderCarrinho();
+  toast("Adicionado ao carrinho 🛒");
+}
+function itensCarrinho() {
+  return Object.keys(carrinho).filter(function (id) {
+    return carrinho[id] > 0;
+  }).map(function (id) {
+    return {
+      p: produto(+id),
+      qtd: carrinho[id]
+    };
+  });
+}
+function totais(pagamento) {
+  var subtotal = itensCarrinho().reduce(function (s, i) {
+    return s + i.p.preco * i.qtd;
+  }, 0);
+  var descontoCupom = cupomAplicado ? subtotal * CUPOM.desconto : 0;
+  var frete = subtotal === 0 ? 0 : subtotal - descontoCupom >= FRETE_GRATIS_ACIMA ? 0 : FRETE;
+  var descontoPix = pagamento === "pix" ? (subtotal - descontoCupom) * DESCONTO_PIX : 0;
+  return {
+    subtotal: subtotal,
+    descontoCupom: descontoCupom,
+    frete: frete,
+    descontoPix: descontoPix,
+    total: subtotal - descontoCupom - descontoPix + frete
+  };
+}
+function atualizarContadores() {
+  var qtd = itensCarrinho().reduce(function (s, i) {
+    return s + i.qtd;
+  }, 0);
+  var favs = Object.keys(favoritos).filter(function (id) {
+    return favoritos[id];
+  }).length;
+  $("cartCount").textContent = qtd;
+  $("cartCount").hidden = qtd === 0;
+  $("favCount").textContent = favs;
+  $("favCount").hidden = favs === 0;
+}
+function renderCarrinho() {
+  var itens = itensCarrinho(),
+    t = totais(null);
+  if (!itens.length) {
+    __tunnel.setInnerHTML($("cartBody"), '<div class="cart-empty"><span class="big">🛒</span><b>Seu carrinho está vazio</b><br>Adicione produtos da vitrine para começar.</div>', "innerHTML");
+    __tunnel.setInnerHTML($("cartFoot"), '<button type="button" class="btn btn-brand" id="continueBtn">Ver produtos</button>', "innerHTML");
+    $("continueBtn").onclick = fecharCarrinho;
+    return;
+  }
+  __tunnel.setInnerHTML($("cartBody"), itens.map(function (i) {
+    return '<div class="cart-item"><div class="thumb" style="background:' + i.p.cor + '">' + icone(i.p.icone) + '</div>' + '<div style="flex:1;min-width:0"><h4>' + i.p.nome + '</h4><span class="unit">' + dinheiro(i.p.preco) + ' cada</span><br>' + '<span class="qty"><button type="button" data-menos="' + i.p.id + '" aria-label="Diminuir">−</button><b>' + i.qtd + '</b>' + '<button type="button" data-mais="' + i.p.id + '" aria-label="Aumentar">+</button></span> ' + '<button type="button" class="remove" data-remover="' + i.p.id + '">Remover</button></div>' + '<b>' + dinheiro(i.p.preco * i.qtd) + '</b></div>';
+  }).join("") + '<div class="coupon"><input id="couponInput" placeholder="Cupom (tente BEMVINDO10)" value="' + (cupomAplicado ? CUPOM.codigo : "") + '" aria-label="Cupom de desconto">' + '<button type="button" id="couponBtn">Aplicar</button></div><div class="coupon-msg" id="couponMsg"></div>' + '<div class="totals"><div><span>Subtotal</span><span>' + dinheiro(t.subtotal) + '</span></div>' + (t.descontoCupom ? '<div><span>Cupom ' + CUPOM.codigo + '</span><span>−' + dinheiro(t.descontoCupom) + '</span></div>' : '') + '<div><span>Frete</span>' + (t.frete === 0 ? '<span class="free">Grátis</span>' : '<span>' + dinheiro(t.frete) + '</span>') + '</div>' + (t.frete > 0 ? '<div style="color:var(--muted);font-size:.85rem"><span>Faltam ' + dinheiro(FRETE_GRATIS_ACIMA - (t.subtotal - t.descontoCupom)) + ' para frete grátis</span></div>' : '') + '<div class="grand"><span>Total</span><span>' + dinheiro(t.total) + '</span></div></div>', "innerHTML");
+  __tunnel.setInnerHTML($("cartFoot"), '<button type="button" class="btn btn-accent" id="checkoutBtn">Finalizar compra · ' + dinheiro(t.total) + '</button>' + '<button type="button" class="btn btn-ghost" id="continueBtn">Continuar comprando</button>', "innerHTML");
+  $("continueBtn").onclick = fecharCarrinho;
+  $("checkoutBtn").onclick = abrirCheckout;
+  $("couponBtn").onclick = function () {
+    var codigo = $("couponInput").value.trim().toUpperCase();
+    if (codigo === CUPOM.codigo) {
+      cupomAplicado = true;
+      renderCarrinho();
+      toast("Cupom aplicado: 10% OFF 🎉");
+    } else {
+      cupomAplicado = false;
+      var m = $("couponMsg");
+      m.className = "coupon-msg err";
+      m.textContent = "Cupom inválido. Confira o código e tente de novo.";
+    }
+  };
+  Array.prototype.forEach.call($("cartBody").querySelectorAll("[data-mais]"), function (b) {
+    b.onclick = function () {
+      adicionar(+b.getAttribute("data-mais"), 1);
+    };
+  });
+  Array.prototype.forEach.call($("cartBody").querySelectorAll("[data-menos]"), function (b) {
+    b.onclick = function () {
+      var id = +b.getAttribute("data-menos");
+      carrinho[id]--;
+      if (carrinho[id] <= 0) delete carrinho[id];
+      atualizarContadores();
+      renderCarrinho();
+    };
+  });
+  Array.prototype.forEach.call($("cartBody").querySelectorAll("[data-remover]"), function (b) {
+    b.onclick = function () {
+      delete carrinho[+b.getAttribute("data-remover")];
+      atualizarContadores();
+      renderCarrinho();
+    };
+  });
+}
+function abrirCarrinho() {
+  renderCarrinho();
+  $("cartDrawer").classList.add("open");
+  $("overlay").classList.add("open");
+}
+function fecharCarrinho() {
+  $("cartDrawer").classList.remove("open");
+  $("overlay").classList.remove("open");
+}
+function abrirDetalhes(id) {
+  var p = produto(id),
+    qtd = 1;
+  $("modalTitle").textContent = p.nome;
+  __tunnel.setInnerHTML($("modalBody"), '<div class="detail-art" style="background:' + p.cor + '">' + icone(p.icone) + '</div>' + '<span class="cat">' + p.cat + '</span> · <span class="stars">★ ' + p.nota.toFixed(1).replace(".", ",") + ' <span>(' + p.avaliacoes.toLocaleString("pt-BR") + ' avaliações)</span></span>' + '<p style="color:var(--muted);line-height:1.55">' + p.desc + '</p>' + (p.antigo ? '<span class="old">' + dinheiro(p.antigo) + '</span><br>' : '') + '<span class="price">' + dinheiro(p.preco) + '</span> <span class="pix">' + dinheiro(p.preco * (1 - DESCONTO_PIX)) + ' no Pix</span><br>' + '<span class="stock' + (p.estoque <= 8 ? " low" : "") + '">' + (p.estoque <= 8 ? "Só restam " + p.estoque + " em estoque" : "Em estoque") + '</span>' + '<div style="display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap">' + '<span class="qty" style="margin:0"><button type="button" id="qMenos" aria-label="Diminuir">−</button><b id="qValor">1</b><button type="button" id="qMais" aria-label="Aumentar">+</button></span>' + '<button type="button" class="btn btn-brand" id="detailAdd" style="flex:1">Adicionar ao carrinho</button></div>', "innerHTML");
+  $("modal").classList.add("open");
+  $("overlay").classList.add("open");
+  $("qMais").onclick = function () {
+    if (qtd < p.estoque) qtd++;
+    $("qValor").textContent = qtd;
+  };
+  $("qMenos").onclick = function () {
+    if (qtd > 1) qtd--;
+    $("qValor").textContent = qtd;
+  };
+  $("detailAdd").onclick = function () {
+    adicionar(id, qtd);
+    fecharModal();
+    abrirCarrinho();
+  };
+}
+function fecharModal() {
+  $("modal").classList.remove("open");
+  if (!$("cartDrawer").classList.contains("open")) $("overlay").classList.remove("open");
+}
+function abrirCheckout() {
+  fecharCarrinho();
+  var t = totais("pix");
+  $("modalTitle").textContent = "Finalizar compra";
+  __tunnel.setInnerHTML($("modalBody"), '<form id="checkoutForm">' + '<div class="field"><label for="fNome">Seu nome</label><input id="fNome" required autocomplete="name" placeholder="Nome completo"></div>' + '<div class="field"><label for="fWhats">WhatsApp</label><input id="fWhats" required inputmode="tel" autocomplete="tel" placeholder="(44) 99999-9999"></div>' + '<div class="field"><label for="fEndereco">Endereço de entrega</label><textarea id="fEndereco" required rows="2" placeholder="Rua, número, bairro, cidade/UF e CEP"></textarea></div>' + '<div class="field"><label>Forma de pagamento</label><div class="pay-options">' + '<label><input type="radio" name="pag" value="pix" checked>Pix<small>5% OFF</small></label>' + '<label><input type="radio" name="pag" value="cartao">Cartão<small>até 3× sem juros</small></label>' + '<label><input type="radio" name="pag" value="boleto">Boleto<small>1 dia útil</small></label>' + '</div></div>' + '<div class="totals" id="checkoutTotals"></div>' + '<button type="submit" class="btn btn-accent" style="width:100%;margin-top:16px" id="confirmBtn"></button>' + '</form>', "innerHTML");
+  $("modal").classList.add("open");
+  $("overlay").classList.add("open");
+  function atualizar() {
+    var pag = document.querySelector('input[name="pag"]:checked').value;
+    var tt = totais(pag);
+    __tunnel.setInnerHTML($("checkoutTotals"), '<div><span>Subtotal</span><span>' + dinheiro(tt.subtotal) + '</span></div>' + (tt.descontoCupom ? '<div><span>Cupom</span><span>−' + dinheiro(tt.descontoCupom) + '</span></div>' : '') + (tt.descontoPix ? '<div><span>Desconto Pix</span><span>−' + dinheiro(tt.descontoPix) + '</span></div>' : '') + '<div><span>Frete</span>' + (tt.frete === 0 ? '<span class="free">Grátis</span>' : '<span>' + dinheiro(tt.frete) + '</span>') + '</div>' + '<div class="grand"><span>Total</span><span>' + dinheiro(tt.total) + '</span></div>', "innerHTML");
+    $("confirmBtn").textContent = "Confirmar pedido · " + dinheiro(tt.total);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="pag"]'), function (r) {
+    r.onchange = atualizar;
+  });
+  atualizar();
+  $("checkoutForm").onsubmit = function (e) {
+    e.preventDefault();
+    var pag = document.querySelector('input[name="pag"]:checked').value;
+    var tt = totais(pag);
+    var codigo = "PED-" + Math.floor(1000 + Math.random() * 9000);
+    var linhas = itensCarrinho().map(function (i) {
+      return "• " + i.qtd + "× " + i.p.nome + " — " + dinheiro(i.p.preco * i.qtd);
+    });
+    var resumo = "Pedido " + codigo + " — TudoAqui\n" + linhas.join("\n") + "\nTotal: " + dinheiro(tt.total) + " (" + {
+      pix: "Pix",
+      cartao: "Cartão",
+      boleto: "Boleto"
+    }[pag] + ")" + "\nNome: " + $("fNome").value + "\nWhatsApp: " + $("fWhats").value + "\nEntrega: " + $("fEndereco").value;
+    itensCarrinho().forEach(function (i) {
+      i.p.estoque -= i.qtd;
+    });
+    carrinho = {};
+    cupomAplicado = false;
+    atualizarContadores();
+    renderGrid();
+    $("modalTitle").textContent = "Pedido confirmado";
+    __tunnel.setInnerHTML($("modalBody"), '<div class="order-ok"><div class="check">✓</div>' + '<b style="font-size:1.15rem">Obrigado pela compra!</b>' + '<p style="color:var(--muted);line-height:1.55">Guarde o código do seu pedido. ' + (pag === "pix" ? "Você receberá a chave Pix para pagar " + dinheiro(tt.total) + "." : pag === "cartao" ? "O link de pagamento no cartão será enviado ao seu WhatsApp." : "O boleto será enviado ao seu WhatsApp.") + '</p>' + '<div class="order-code">' + codigo + '</div>' + '<div style="display:grid;gap:9px"><button type="button" class="btn btn-brand" id="copyOrder">Copiar resumo do pedido</button>' + '<button type="button" class="btn btn-ghost" id="backStore">Voltar à loja</button></div></div>', "innerHTML");
+    $("copyOrder").onclick = function () {
+      copiarTexto(resumo, "Resumo do pedido copiado ✓");
+    };
+    $("backStore").onclick = fecharModal;
+  };
+}
+function copiarTexto(texto, msg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texto).then(function () {
+      toast(msg);
+    }, function () {
+      toast("Não foi possível copiar automaticamente.");
+    });
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = texto;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      toast(msg);
+    } catch (e) {
+      toast("Não foi possível copiar automaticamente.");
+    }
+    ta.remove();
+  }
+}
+__tunnel.setInnerHTML($("heroArt"), [PRODUTOS[0], PRODUTOS[8], PRODUTOS[4], PRODUTOS[13]].map(function (p) {
+  return '<div class="hero-tile" style="background:' + p.cor + '">' + icone(p.icone) + '<span class="tag">' + dinheiro(p.preco) + '</span></div>';
+}).join(""), "innerHTML");
+renderChips();
+renderGrid();
+atualizarContadores();
+$("search").addEventListener("input", function (e) {
+  busca = e.target.value.trim().toLowerCase();
+  renderGrid();
+});
+$("sort").addEventListener("change", function (e) {
+  ordem = e.target.value;
+  renderGrid();
+});
+$("cartBtn").onclick = abrirCarrinho;
+$("closeCart").onclick = fecharCarrinho;
+$("closeModal").onclick = fecharModal;
+$("overlay").onclick = function () {
+  fecharCarrinho();
+  fecharModal();
+};
+$("favBtn").onclick = function () {
+  soFavoritos = !soFavoritos;
+  renderChips();
+  renderGrid();
+  document.getElementById("catalogo").scrollIntoView({
+    behavior: "smooth"
+  });
+};
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    fecharCarrinho();
+    fecharModal();
+  }
+});</script>
+
+
+</body></html>
