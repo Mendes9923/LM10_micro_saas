@@ -278,6 +278,7 @@
         }
         .thumb-pc { background: linear-gradient(135deg, #0f0f1a, #1a1a35); }
         .thumb-credit { background: linear-gradient(135deg, #0a1f1a, #0f3028); }
+        .thumb-mail { background: linear-gradient(135deg, #0b1530, #1b2f6b); }
 
         .prod-badge {
             position: absolute; top: 14px; left: 14px;
@@ -517,6 +518,15 @@
             cursor: pointer; transition: background .2s, border-color .2s;
             text-decoration: none;
         }
+        .btn-orc {
+            display: block; text-align: center; margin-top: 8px;
+            padding: 10px; border-radius: 8px;
+            background: var(--mist); color: var(--text);
+            border: 1px solid #e0e2ed;
+            font-weight: 600; font-size: .85rem; text-decoration: none;
+            transition: background .2s, border-color .2s;
+        }
+        .btn-orc:hover { background: #e8eaf2; border-color: #c4c9e0; }
         .btn-demo:hover { background: #e8eaf2; border-color: #c4c9e0; }
         
         /* Botão para link direto (acessar site) */
@@ -759,6 +769,31 @@
                         <a href="https://wa.me/554488464080?text=Olá!%20Tenho%20interesse%20no%20CreditFlow%20em%20desenvolvimento." target="_blank" class="btn-card btn-wa">💬 Quero saber mais →</a>
                     </div>
                 </div>
+
+                <div class="product-card">
+                    <div class="product-thumb thumb-mail">
+                        <span>✉️</span>
+                        <span class="prod-badge badge-new">✨ Novo</span>
+                    </div>
+                    <div class="prod-body">
+                        <h3>Disparo de E-mail Corporativo</h3>
+                        <p>Envie comunicados, campanhas e newsletters para toda a sua base de contatos com a identidade da sua empresa e acompanhe os resultados.</p>
+                        <ul class="prod-feats">
+                            <li>Envio em massa para listas de contatos</li>
+                            <li>Modelos de e-mail personalizados com a sua marca</li>
+                            <li>Importação de contatos via Excel/CSV</li>
+                            <li>Agendamento de envios</li>
+                            <li>Relatórios de entrega, abertura e cliques</li>
+                        </ul>
+                        <div class="price-row">
+                            <div>
+                                <div class="price-main">Sob consulta</div>
+                                <div class="price-sub">Plano conforme o volume de envios</div>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/554488464080?text=Olá!%20Tenho%20interesse%20no%20Disparo%20de%20E-mail%20Corporativo." target="_blank" class="btn-card btn-wa">💬 Solicitar proposta →</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -851,8 +886,7 @@
                     <div class="site-body">
                         <h3>Site para Restaurante</h3>
                         <p>Cardápio digital, reservas online, galeria e localização.</p>
-                        <div class="site-price">A partir de R$ 397</div>
-                        <a href="#" class="btn-demo" onclick="event.preventDefault(); alert('Demonstração disponível mediante contato via WhatsApp.');">👁 Ver exemplo</a>
+                        <a href="https://wa.me/554488464080?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20para%20Site%20para%20Restaurante." target="_blank" class="btn-site">💬 Pedir orçamento</a>
                     </div>
                 </div>
                 <div class="site-card">
@@ -860,8 +894,7 @@
                     <div class="site-body">
                         <h3>Landing Page de Vendas</h3>
                         <p>Página focada em conversão com timer, prova social e CTA.</p>
-                        <div class="site-price">A partir de R$ 297</div>
-                        <a href="#" class="btn-demo" onclick="event.preventDefault(); alert('Demonstração disponível mediante contato via WhatsApp.');">👁 Ver exemplo</a>
+                        <a href="https://wa.me/554488464080?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20para%20Landing%20Page%20de%20Vendas." target="_blank" class="btn-site">💬 Pedir orçamento</a>
                     </div>
                 </div>
                 <div class="site-card">
@@ -869,8 +902,7 @@
                     <div class="site-body">
                         <h3>Site para Barbearia</h3>
                         <p>Portfólio de cortes, serviços, preços e agendamento.</p>
-                        <div class="site-price">A partir de R$ 347</div>
-                        <a href="#" class="btn-demo" onclick="event.preventDefault(); alert('Demonstração disponível mediante contato via WhatsApp.');">👁 Ver exemplo</a>
+                        <a href="https://wa.me/554488464080?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20para%20Site%20para%20Barbearia." target="_blank" class="btn-site">💬 Pedir orçamento</a>
                     </div>
                 </div>
                 <div class="site-card">
@@ -878,17 +910,16 @@
                     <div class="site-body">
                         <h3>Site Empresarial</h3>
                         <p>Apresentação institucional com serviços e formulário.</p>
-                        <div class="site-price">A partir de R$ 397</div>
-                        <a href="#" class="btn-demo" onclick="event.preventDefault(); alert('Demonstração disponível mediante contato via WhatsApp.');">👁 Ver exemplo</a>
+                        <a href="https://wa.me/554488464080?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20para%20Site%20Empresarial." target="_blank" class="btn-site">💬 Pedir orçamento</a>
                     </div>
                 </div>
                 <div class="site-card">
-                    <div class="site-thumb" style="background:#fff8f0;color:#e67e22;">🛒 Catálogo</div>
+                    <div class="site-thumb" style="background:#fff8f0;color:#e67e22;">🛒 Loja Virtual</div>
                     <div class="site-body">
-                        <h3>Catálogo / Loja Online</h3>
-                        <p>Vitrine digital com produtos, filtros e WhatsApp.</p>
-                        <div class="site-price">A partir de R$ 497</div>
-                        <a href="#" class="btn-demo" onclick="event.preventDefault(); alert('Demonstração disponível mediante contato via WhatsApp.');">👁 Ver exemplo</a>
+                        <h3>Loja Virtual / E-commerce</h3>
+                        <p>Vitrine com busca, favoritos, carrinho, cupom de desconto e checkout com Pix, cartão e boleto.</p>
+                        <a href="loja-virtual.html" target="_blank" class="btn-site">🚀 Ver loja de exemplo →</a>
+                        <a href="https://wa.me/554488464080?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20para%20Loja%20Virtual%20/%20E-commerce." target="_blank" class="btn-orc">💬 Pedir orçamento</a>
                     </div>
                 </div>
                 <div class="site-card">
@@ -896,8 +927,7 @@
                     <div class="site-body">
                         <h3>Site de Portfólio</h3>
                         <p>Apresentação pessoal com galeria e contato.</p>
-                        <div class="site-price">A partir de R$ 347</div>
-                        <a href="#" class="btn-demo" onclick="event.preventDefault(); alert('Demonstração disponível mediante contato via WhatsApp.');">👁 Ver exemplo</a>
+                        <a href="https://wa.me/554488464080?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20para%20Site%20de%20Portf%C3%B3lio." target="_blank" class="btn-site">💬 Pedir orçamento</a>
                     </div>
                 </div>
                 <!-- NOVO SITE REAL: PEDRINHU POLIMENTOS ESPECIAIS -->
@@ -906,8 +936,8 @@
                     <div class="site-body">
                         <h3>Pedrinhu Polimentos Especiais</h3>
                         <p>Site premium para estética automotiva com vitrificação, polimento técnico, antes/depois e galeria de resultados.</p>
-                        <div class="site-price">Site Completo</div>
                         <a href="pedriho plimebto 2.html" target="_blank" class="btn-site">🚀 Acessar Site Completo →</a>
+                        <a href="https://wa.me/554488464080?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20para%20Pedrinhu%20Polimentos%20Especiais." target="_blank" class="btn-orc">💬 Pedir orçamento</a>
                     </div>
                 </div>
             </div>
@@ -987,6 +1017,7 @@
             <h5>Soluções</h5>
             <a href="#products">PC Turbo Cleaner PRO</a>
             <a href="#products">CreditFlow (Em breve)</a>
+            <a href="#products">Disparo de E-mail Corporativo</a>
             <a href="#free">Unificador Excel Grátis</a>
             <a href="#consorcio">Gerenciamento de Consórcios</a>
             <a href="#business">Sistemas Financeiros</a>
